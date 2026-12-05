@@ -1,0 +1,53 @@
+/* Design tokens — Monochrome Modern Experimental + Editorial system */
+
+:root {
+  /* Core monochrome surfaces */
+  --surface-primary: #ffffff;
+  --surface-secondary: #f2f2f2;
+  --surface-elevated: #fafafa;
+  --surface-inverse: #0a0a0a;
+
+  /* Core monochrome ink */
+  --ink-primary: #0a0a0a;
+  --ink-secondary: #404040;
+  --ink-muted: #737373;
+  --ink-inverse: #fafafa;
+
+  /* Borders & dividers */
+  --border-subtle: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --border-focus: #0a0a0a;
+
+  /* Editorial grid & subtle texture */
+  --grid-line: rgba(10, 10, 10, 0.05);
+  --grain-opacity: 0.025;
+
+  /* Radii & layout scale */
+  --radius-sharp: 0px;
+  --radius-control: 4px;
+  --container-max: 1240px;
+  --nav-height: 72px;
+
+  /* Motion timing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-theme: 240ms;
+}
+
+html.dark {
+  --surface-primary: #0a0a0a;
+  --surface-secondary: #151515;
+  --surface-elevated: #191919;
+  --surface-inverse: #fafafa;
+
+  --ink-primary: #fafafa;
+  --ink-secondary: #d4d4d4;
+  --ink-muted: #8a8a8a;
+  --ink-inverse: #0a0a0a;
+
+  --border-subtle: #262626;
+  --border-strong: #3a3a3a;
+  --border-focus: #fafafa;
+
+  --grid-line: rgba(250, 250, 250, 0.05);
+  --grain-opacity: 0.035;
+}

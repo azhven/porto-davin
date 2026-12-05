@@ -1,0 +1,74 @@
+{
+  "lastUpdated": "2026-12-05",
+  "items": [
+    {
+      "id": "nadia-iot-digital-twin",
+      "slug": "nadia-iot-digital-twin",
+      "title": "NADIA — Digital Twin & IoT Simulation for Early Preeclampsia Screening",
+      "shortDescription": "ESP32-S3 embedded system prototype and Digital Twin for non-invasive early preeclampsia risk screening using Thermally-Compensated Dual-PPG and real-time MQTT telemetry.",
+      "category": "IoT & Embedded Systems",
+      "year": "2026",
+      "date": "2026-12-01",
+      "featured": true,
+      "status": "In Progress",
+      "mainTechnologies": [
+        "ESP32-S3",
+        "C++",
+        "PlatformIO",
+        "Wokwi",
+        "MQTT",
+        "ArduinoJson",
+        "OLED SSD1306",
+        "Python"
+      ],
+      "keywords": [
+        "digital twin",
+        "hardware in the loop",
+        "preeclampsia",
+        "dual-ppg",
+        "esp32",
+        "mqtt",
+        "iot",
+        "healthcare"
+      ],
+      "repositoryUrl": "https://github.com/azhven/nadia-iot",
+      "coverImage": "/images/nadia-wokwi.png",
+      "gallery": [
+        {
+          "src": "/images/nadia-wokwi.png",
+          "alt": "NADIA ESP32-S3 Wokwi circuit simulation inside VS Code PlatformIO",
+          "caption": "ESP32-S3 Digital Twin circuit in Wokwi Diagram Editor with OLED SSD1306, dual potentiometers, and offline/mode buttons."
+        }
+      ],
+      "techStack": [
+        {
+          "group": "IoT",
+          "items": [
+            { "name": "ESP32-S3" },
+            { "name": "C++ (Arduino Framework)" },
+            { "name": "OLED SSD1306" },
+            { "name": "MQTT (PubSubClient)" },
+            { "name": "ArduinoJson" }
+          ]
+        },
+        {
+          "group": "Backend",
+          "items": [
+            { "name": "Python" },
+            { "name": "FastAPI" },
+            { "name": "EMQX Broker" }
+          ]
+        },
+        {
+          "group": "Tools",
+          "items": [
+            { "name": "PlatformIO" },
+            { "name": "Wokwi Simulator" },
+            { "name": "VS Code" }
+          ]
+        }
+      ],
+      "caseStudySlug": "nadia-iot-digital-twin"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "lastUpdated": "2026-12-05",
+  "items": [
+    {
+      "id": "ach-bsi-scholarship-2025",
+      "title": "Awardee — BSI Scholarship Prestasi Unggulan (2025–2028)",
+      "organizer": "BSI Maslahat",
+      "year": "2025",
+      "category": "Award",
+      "description": "Selected as a full merit scholarship recipient for 8 semesters, including academic device support and an intensive leadership development program for high-achieving students at Diponegoro University.",
+      "featured": true
+    },
+    {
+      "id": "ach-points-infographic-2025",
+      "title": "Finalist & Team Leader — POINTS 2025 Infographic Competition",
+      "organizer": "Informatics Student Association (HMIF), Diponegoro University",
+      "year": "2025",
+      "category": "Competition",
+      "description": "Led a 6-member team as a finalist in a research and infographic competition themed 'Empowering Change: Collaborative Technology for a Sustainable Future' with an entry titled 'Utilizing Learning Management Systems to Implement Digital Transformation in Education' under the Social/Education subtheme.",
+      "featured": false
+    }
+  ]
+}

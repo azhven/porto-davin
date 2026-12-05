@@ -1,0 +1,127 @@
+{
+  "lastUpdated": "2026-12-05",
+  "categories": [
+    {
+      "category": "Programming Languages",
+      "items": [
+        {
+          "name": "C",
+          "description": "Used to implement dynamic data structures (linked lists and binary search trees), operating system process scheduling simulations, and algorithmic problem solving."
+        },
+        {
+          "name": "C++ (Arduino Framework)",
+          "description": "Used to write microcontroller firmware, sensor reading routines, and actuator control logic for embedded systems."
+        },
+        {
+          "name": "Python",
+          "description": "Used for data processing and visualization, simple GUI applications (Tkinter), linear algebra tools, and IoT telemetry over MQTT."
+        },
+        {
+          "name": "SQL",
+          "description": "Used to define database schemas (DDL), manipulate records (DML), and write multi-table relational queries with aggregations."
+        },
+        {
+          "name": "TypeScript",
+          "description": "Used to build type-safe React components, structured data models, and API routes in modern web applications."
+        }
+      ]
+    },
+    {
+      "category": "Web Development",
+      "items": [
+        {
+          "name": "Next.js (App Router)",
+          "description": "Used for building fast, server-rendered and interactive web interfaces with dynamic routing and API routes."
+        },
+        {
+          "name": "React",
+          "description": "Used to compose modular UI components, state-driven interactions, and responsive layouts."
+        },
+        {
+          "name": "Tailwind CSS",
+          "description": "Used for utility-first styling, responsive grid layouts, and consistent monochrome design tokens."
+        },
+        {
+          "name": "Framer Motion",
+          "description": "Used to craft smooth page transitions, layout animations, and interactive micro-interactions."
+        }
+      ]
+    },
+    {
+      "category": "AI & Machine Learning",
+      "items": [
+        {
+          "name": "NumPy",
+          "description": "Used for numerical computation and multidimensional array processing in data workflows."
+        },
+        {
+          "name": "Pandas",
+          "description": "Used for tabular data manipulation, cleaning, and exploratory data analysis."
+        },
+        {
+          "name": "Matplotlib",
+          "description": "Used to create analytical charts and plots from numerical datasets."
+        }
+      ]
+    },
+    {
+      "category": "Data & Database",
+      "items": [
+        {
+          "name": "MySQL",
+          "description": "Used for relational database design, data import, table maintenance, and filtering queries using JOIN, LIKE, and REGEXP."
+        },
+        {
+          "name": "Oracle SQL Developer Data Modeler",
+          "description": "Used to design Entity Relationship Diagrams (ERD), Logical/Physical Data Models, and normalize schemas up to 4NF/BCNF."
+        },
+        {
+          "name": "Data Analysis & Spreadsheet Automation",
+          "description": "Used for descriptive statistical analysis, survey evaluation, and automated score tabulation and tie-breaker systems."
+        }
+      ]
+    },
+    {
+      "category": "IoT & Embedded Systems",
+      "items": [
+        {
+          "name": "ESP32 (ESP32-S3)",
+          "description": "Used as the main microcontroller for IoT digital twin simulations and Wi-Fi/BLE environmental monitoring nodes."
+        },
+        {
+          "name": "Arduino",
+          "description": "Used to prototype automated temperature and humidity control systems with relay actuators."
+        },
+        {
+          "name": "Sensor & Actuator Integration (DHT22, OLED SSD1306, Relay, PPG, IMU)",
+          "description": "Used to acquire environmental and physiological signals, display status on OLED screens, and drive actuator loads."
+        },
+        {
+          "name": "MQTT & IoT Networking (PubSubClient, paho-mqtt, EMQX Broker, NTP, BLE)",
+          "description": "Used for real-time telemetry between edge devices and dashboards alongside network time synchronization."
+        },
+        {
+          "name": "Wokwi & PlatformIO",
+          "description": "Used to simulate hardware circuits and compile ESP32-S3 firmware virtually inside VS Code."
+        }
+      ]
+    },
+    {
+      "category": "Tools & Platforms",
+      "items": [
+        {
+          "name": "Git & GitHub",
+          "description": "Used for source code version control, team collaboration, and publishing public repositories."
+        },
+        {
+          "name": "Visual Studio Code (VS Code)",
+          "description": "Used as the primary IDE for C, C++, Python, web development, and PlatformIO-based IoT projects."
+        },
+        {
+          "name": "Google Colab",
+          "description": "Used for Python scripting experiments and cloud notebook-based data analysis."
+        }
+      ]
+    }
+  ]
+}

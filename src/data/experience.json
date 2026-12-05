@@ -1,0 +1,75 @@
+{
+  "lastUpdated": "2026-12-05",
+  "items": [
+    {
+      "id": "exp-asprak-dasar-sistem-2026",
+      "title": "Basic Systems Laboratory Practicum",
+      "organization": "Informatics Laboratory, Diponegoro University",
+      "role": "Practicum Assistant",
+      "period": "Odd Semester 2026/2027",
+      "category": "Academic Activities",
+      "featured": true,
+      "highlights": [
+        "Served as a Practicum Assistant at the Informatics Laboratory, Diponegoro University, for the Basic Systems course (Odd Semester, Academic Year 2026/2027)."
+      ],
+      "description": "Practicum Assistant at the Informatics Laboratory, Diponegoro University, supporting Basic Systems laboratory sessions for Informatics students during the Odd Semester of Academic Year 2026/2027."
+    },
+    {
+      "id": "exp-bem-fsm-2026",
+      "title": "Student Executive Board of Faculty of Science and Mathematics (BEM FSM) — Bara Momentum Cabinet",
+      "organization": "BEM FSM Diponegoro University",
+      "role": "Junior Staff, Research and Scientific Division (Research Development Subdivision)",
+      "period": "February 2026 – Present",
+      "category": "Organization",
+      "featured": true,
+      "highlights": [
+        "Actively contribute within the Research Development Subdivision to foster a strong research ecosystem and scientific writing culture across FSM Diponegoro University.",
+        "Coordinate scientific program alignment with Department Student Associations (HMD) and faculty-wide research organizations through the Lingkar Riset forum.",
+        "Support information dissemination and internal selection for the four core national scientific competition pillars (PKM, KBMK, NUDC/KDMI, and Mawapres) through the Jembatan Pilar Riset initiative."
+      ],
+      "description": "Member of the Research and Scientific Division (Riskel), Research Development Subdivision, at BEM FSM Diponegoro University for the 2026 term (Bara Momentum Cabinet). Responsible for planning student research development programs, mentoring scientific papers, and driving cross-organization scientific synergy at the faculty level."
+    },
+    {
+      "id": "exp-catalyst-2026",
+      "title": "Catalyst Mentoring Session 2026",
+      "organization": "Research and Scientific Division, BEM FSM Diponegoro University",
+      "role": "Project Lead / Head of Committee",
+      "period": "April 2026 – November 2026",
+      "category": "Committee",
+      "featured": true,
+      "highlights": [
+        "Led strategic planning, activity proposal drafting, budget management, and committee coordination across two online mentoring batches.",
+        "Connected FSM student participants with 6 experienced mentors in Scientific Writing (KTI) and Essays covering Renewable Energy, Technology & AI, and Environmental Sustainability.",
+        "Oversaw intensive per-batch mentoring sessions until teams completed competition-ready scientific papers or essays."
+      ],
+      "description": "A two-batch intensive research and competition mentoring program for FSM Diponegoro University students. Facilitated the refinement of Scientific Writing (KTI) and Essay ideas alongside accomplished mentors prior to national and international competitions."
+    },
+    {
+      "id": "exp-barasuara-2026",
+      "title": "Barasuara BEM FSM 2026",
+      "organization": "BEM FSM Diponegoro University",
+      "role": "Event Division Staff",
+      "period": "October 2026",
+      "category": "Committee",
+      "featured": true,
+      "highlights": [
+        "Coordinated directly with the event team, MCs, moderators, and timekeepers to ensure smooth segment transitions following the rundown.",
+        "Collaborated with the Event Division to design, prepare, and execute the event seamlessly."
+      ],
+      "description": "Event division team member for the Barasuara BEM FSM Diponegoro University event series, responsible for planning, preparing, and ensuring smooth on-site execution."
+    },
+    {
+      "id": "exp-lkmmpd-2025",
+      "title": "Pre-Basic Student Management Skills Training (LKMM-PD) 2025",
+      "organization": "Informatics Student Association (HMIF) & FSM Diponegoro University",
+      "role": "Participant",
+      "period": "October 2025",
+      "category": "Training",
+      "featured": false,
+      "highlights": [
+        "Completed foundational training in self-management, student leadership, effective communication, and student organization governance within FSM Diponegoro University."
+      ],
+      "description": "Pre-basic leadership and managerial skills training for incoming Informatics students at the Faculty of Science and Mathematics, Diponegoro University."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "lastUpdated": "2026-12-05",
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Hero",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "featured-projects",
+      "label": "Featured Projects",
+      "enabled": true,
+      "order": 2,
+      "maxItems": 3
+    },
+    {
+      "id": "about-preview",
+      "label": "About Preview",
+      "enabled": true,
+      "order": 3
+    },
+    {
+      "id": "skills",
+      "label": "Skills & Technologies",
+      "enabled": true,
+      "order": 4
+    },
+    {
+      "id": "experience-highlights",
+      "label": "Experience Highlights",
+      "enabled": true,
+      "order": 5,
+      "maxItems": 3
+    },
+    {
+      "id": "currently-exploring",
+      "label": "Currently Exploring",
+      "enabled": false,
+      "order": 6,
+      "maxItems": 2
+    },
+    {
+      "id": "learning-journey",
+      "label": "Learning Journey",
+      "enabled": false,
+      "order": 7,
+      "maxItems": 4
+    },
+    {
+      "id": "achievements-highlights",
+      "label": "Achievements Highlights",
+      "enabled": true,
+      "order": 8,
+      "maxItems": 3
+    },
+    {
+      "id": "github-showcase",
+      "label": "GitHub Repository Showcase",
+      "enabled": true,
+      "order": 9,
+      "maxItems": 4
+    },
+    {
+      "id": "contact-cta",
+      "label": "Contact CTA",
+      "enabled": true,
+      "order": 10
+    }
+  ]
+}

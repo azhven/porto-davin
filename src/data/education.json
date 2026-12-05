@@ -1,0 +1,31 @@
+{
+  "lastUpdated": "2026-12-05",
+  "items": [
+    {
+      "id": "edu-undip-informatics",
+      "institution": "Diponegoro University — Faculty of Science and Mathematics",
+      "degree": "Bachelor of Informatics",
+      "fieldOfStudy": "Informatics",
+      "period": "2025 – Present",
+      "location": "Semarang, Indonesia",
+      "highlights": [],
+      "relevantCourses": [
+        "Algorithms and Programming",
+        "Foundations of Programming",
+        "Discrete Structures (A)",
+        "Basic Systems",
+        "Computer Organization and Architecture",
+        "Linear Algebra",
+        "Statistics",
+        "Numerical Methods",
+        "Data Structures",
+        "Databases",
+        "Operating Systems",
+        "Software Engineering",
+        "Internet of Things (IoT)",
+        "Theory of Computation and Automata"
+      ],
+      "activities": []
+    }
+  ]
+}
