@@ -62,6 +62,7 @@ export interface ExperienceItem {
   featured?: boolean;
   highlights: string[];
   description?: string;
+  image?: string;
   markdownSlug?: string;
 }
 

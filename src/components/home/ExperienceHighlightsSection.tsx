@@ -21,7 +21,7 @@ export function ExperienceHighlightsSection({
   ).slice(0, maxItems);
 
   return (
-    <section className="border-b border-border-subtle py-16 md:py-24">
+    <section className="py-16 md:py-24">
       <div className="editorial-container">
         <EditorialReveal>
           <SectionHeader

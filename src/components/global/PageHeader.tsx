@@ -25,10 +25,10 @@ export function PageHeader({
           ) : null}
         </div>
 
-        <h1 className="mt-5 font-serif text-5xl leading-[0.98] tracking-tight text-ink sm:text-6xl md:text-7xl">
+        <h1 className="mt-5 font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-ink sm:text-6xl md:text-7xl">
           {title}
           {italicWord ? (
-            <span className="ml-3 font-normal italic text-ink-secondary">
+            <span className="ml-3 inline-block bg-ink px-3 py-0.5 text-ink-inverse">
               {italicWord}
             </span>
           ) : null}

@@ -1,4 +1,4 @@
-# Davin — Personal Portfolio (`DIP`)
+# Davin — Personal Portfolio (`DEP`)
 
 Personal portfolio website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 

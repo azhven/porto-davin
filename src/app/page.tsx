@@ -8,6 +8,7 @@ import { FeaturedProjectsSection } from "@/components/home/FeaturedProjectsSecti
 import { GitHubShowcaseSection } from "@/components/home/GitHubShowcaseSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { LearningJourneySection } from "@/components/home/LearningJourneySection";
+import { SectionTransition } from "@/components/home/SectionTransition";
 import { SkillsSection } from "@/components/home/SkillsSection";
 import {
   getAchievementsData,
@@ -41,13 +42,13 @@ export default function HomePage() {
   const enabledSections = homeConfig.sections.filter((section) => section.enabled);
 
   return (
-    <>
+    <div>
       {enabledSections.map((section, idx): ReactNode => {
         const displayIndex = String(idx + 1).padStart(2, "0");
         const surfaceClass =
           idx % 2 === 0
-            ? "bg-surface/85 text-ink"
-            : "section-inverse bg-surface/95 text-ink";
+            ? "bg-surface text-ink"
+            : "section-inverse bg-surface text-ink";
 
         let content: ReactNode = null;
 
@@ -139,11 +140,16 @@ export default function HomePage() {
         }
 
         return (
-          <div key={section.id} className={surfaceClass}>
+          <SectionTransition
+            key={section.id}
+            surfaceClass={surfaceClass}
+            sectionIndex={idx}
+            isFirst={idx === 0}
+          >
             {content}
-          </div>
+          </SectionTransition>
         );
       })}
-    </>
+    </div>
   );
 }

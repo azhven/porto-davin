@@ -1,4 +1,8 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { EditorialReveal } from "@/components/global/EditorialReveal";
 import { SocialIcon } from "@/components/global/SocialIcon";
@@ -9,22 +13,77 @@ interface ContactCtaSectionProps {
   socialLinks: SocialLinkItem[];
 }
 
+const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function ContactCtaSection({
   index,
   socialLinks,
 }: ContactCtaSectionProps) {
+  const blockRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(blockRef, { once: true, amount: 0.05 });
+  const prefersReducedMotion = useReducedMotion();
+  const shown = Boolean(prefersReducedMotion || inView);
+
   return (
     <section className="py-20 md:py-28">
       <div className="editorial-container">
         <EditorialReveal>
-          <div className="grid items-end gap-8 border border-border-subtle bg-surface-elevated p-8 md:grid-cols-12 md:p-14">
+          <div
+            ref={blockRef}
+            className="grid items-end gap-8 border border-border-subtle bg-surface-elevated p-8 md:grid-cols-12 md:p-14"
+          >
             <div className="md:col-span-8">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+              <motion.p
+                initial={false}
+                animate={shown ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
+                transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted"
+              >
                 {index} — Opportunities
-              </p>
-              <h2 className="mt-4 font-serif text-5xl leading-[0.95] tracking-tight text-ink sm:text-6xl md:text-7xl">
-                Open for <span className="italic">Collaboration</span>
+              </motion.p>
+
+              <h2 className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-ink sm:text-6xl md:text-7xl">
+                {["Open", "for"].map((word, idx) => (
+                  <span key={word} className="inline-block overflow-hidden">
+                    <motion.span
+                      initial={false}
+                      animate={
+                        shown
+                          ? { y: "0%", opacity: 1 }
+                          : { y: "100%", opacity: 0 }
+                      }
+                      transition={{
+                        duration: 0.48,
+                        delay: 0.05 + idx * 0.06,
+                        ease: EDITORIAL_EASE,
+                      }}
+                      className="inline-block"
+                    >
+                      {word}
+                    </motion.span>
+                  </span>
+                ))}
+
+                <span className="inline-block overflow-hidden">
+                  <motion.span
+                    initial={false}
+                    animate={
+                      shown
+                        ? { y: "0%", opacity: 1 }
+                        : { y: "100%", opacity: 0 }
+                    }
+                    transition={{
+                      duration: 0.52,
+                      delay: 0.18,
+                      ease: EDITORIAL_EASE,
+                    }}
+                    className="inline-block bg-ink px-3 py-0.5 text-ink-inverse"
+                  >
+                    Collaboration
+                  </motion.span>
+                </span>
               </h2>
+
               <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-secondary">
                 Available for internships, research teams, and engineering
                 projects across AI, Data Science, and IoT systems.

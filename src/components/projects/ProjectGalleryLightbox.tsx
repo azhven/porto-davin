@@ -33,6 +33,7 @@ export function ProjectGalleryLightbox({ media }: ProjectGalleryLightboxProps) {
                 src={item.src}
                 alt={item.alt}
                 fill
+                sizes="(max-width: 640px) 100vw, 480px"
                 className="object-cover grayscale transition-all duration-300 group-hover:scale-[1.02] group-hover:grayscale-0"
               />
               <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center border border-border-strong bg-surface/90 text-ink opacity-0 transition-opacity group-hover:opacity-100">

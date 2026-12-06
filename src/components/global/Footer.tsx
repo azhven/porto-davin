@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { DepLogo } from "@/components/global/DepLogo";
 import { SocialIcon } from "@/components/global/SocialIcon";
 import type { ProfileData, SocialLinkItem } from "@/types/portfolio";
 
@@ -27,11 +28,17 @@ export function Footer({ profile, socialLinks }: FooterProps) {
         <div className="grid gap-12 md:grid-cols-12">
           {/* Editorial Headline */}
           <div className="md:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-              {profile.wordmark} — {profile.nickname}
-            </p>
-            <h2 className="mt-4 font-serif text-5xl leading-[0.95] tracking-tight text-ink sm:text-6xl">
-              Let’s <span className="italic">Connect</span>
+            <div className="flex items-center gap-2.5">
+              <DepLogo className="h-6 w-6 text-ink" />
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+                {profile.wordmark} — {profile.nickname}
+              </p>
+            </div>
+            <h2 className="mt-4 font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-ink sm:text-6xl">
+              Let’s{" "}
+              <span className="inline-block bg-ink px-3 py-0.5 text-ink-inverse">
+                Connect
+              </span>
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-secondary">
               {profile.tagline}

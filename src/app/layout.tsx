@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { AmbientBackground } from "@/components/global/AmbientBackground";
 import { Footer } from "@/components/global/Footer";
+import { InitialLoader } from "@/components/global/InitialLoader";
 import { PageTransition } from "@/components/global/PageTransition";
 import { ThemeProvider } from "@/components/global/ThemeProvider";
 import { Navbar } from "@/components/navigation/Navbar";
@@ -19,11 +21,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = buildBaseMetadata();
@@ -54,23 +55,34 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col bg-surface text-ink font-sans">
         <ThemeProvider>
+          <InitialLoader
+            wordmark={profile.wordmark}
+            fullName={profile.fullName || profile.nickname}
+            tagline={profile.tagline}
+          />
           <AmbientBackground />
           <div className="grain-overlay" aria-hidden="true" />
           <div className="relative z-10 flex min-h-screen flex-col">
-            <Navbar
-              wordmark={profile.wordmark}
-              nickname={profile.nickname}
-              cvPath={profile.cvPath}
-            />
+            <Suspense fallback={<div className="h-[var(--nav-height)]" />}>
+              <Navbar
+                wordmark={profile.wordmark}
+                nickname={profile.nickname}
+                cvPath={profile.cvPath}
+              />
+            </Suspense>
             <main className="flex flex-1 flex-col pt-[var(--nav-height)]">
-              <PageTransition>{children}</PageTransition>
+              <Suspense
+                fallback={<div className="flex flex-1 flex-col">{children}</div>}
+              >
+                <PageTransition>{children}</PageTransition>
+              </Suspense>
             </main>
             <Footer profile={profile} socialLinks={socialLinks} />
           </div>

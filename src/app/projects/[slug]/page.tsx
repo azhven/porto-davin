@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,6 +13,11 @@ import { getAdjacentProjects, getProjectBySlug } from "@/lib/project-utils";
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  const { items } = getProjectsData();
+  return items.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -80,7 +86,7 @@ function renderMarkdownBlocks(content: string) {
   });
 }
 
-export default async function ProjectDetailPage({
+async function ProjectDetailContent({
   params,
 }: ProjectDetailPageProps) {
   const { slug } = await params;
@@ -183,6 +189,7 @@ export default async function ProjectDetailPage({
                 src={project.coverImage}
                 alt={`${project.title} cover`}
                 fill
+                sizes="(max-width: 1024px) 100vw, 1140px"
                 className="object-cover grayscale transition-[filter] duration-500 hover:grayscale-0"
                 priority
               />
@@ -324,5 +331,15 @@ export default async function ProjectDetailPage({
         </div>
       </div>
     </article>
+  );
+}
+
+export default function ProjectDetailPage({
+  params,
+}: ProjectDetailPageProps) {
+  return (
+    <Suspense fallback={<div className="editorial-container py-24" />}>
+      <ProjectDetailContent params={params} />
+    </Suspense>
   );
 }

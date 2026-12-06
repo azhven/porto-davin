@@ -1,9 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { TechLogo } from "@/components/global/TechLogo";
 import { cn } from "@/lib/cn";
 import type { SkillCategory } from "@/types/portfolio";
@@ -24,6 +22,7 @@ export function SkillsShowcase({
   const [selectedCategory, setSelectedCategory] = useState<string>(
     showDescriptions ? (categories[0]?.category ?? "") : "All",
   );
+  const [activeCardIndex, setActiveCardIndex] = useState<number | null>(null);
 
   const allSkills = useMemo(
     () =>
@@ -90,7 +89,10 @@ export function SkillsShowcase({
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setSelectedCategory(group.category)}
+              onClick={() => {
+                setSelectedCategory(group.category);
+                setActiveCardIndex(null);
+              }}
               className={cn(
                 "relative rounded-[var(--radius-control)] border px-3 py-1.5 font-mono text-xs transition-colors",
                 active
@@ -183,53 +185,120 @@ export function SkillsShowcase({
         </div>
       ) : null}
 
-      {/* Detailed Cards on About Page only */}
+      {/* Hover/Tap-to-Reveal Editorial Skill Cards on About Page */}
       {showDescriptions ? (
-        <div className="grid gap-3 md:grid-cols-2">
-          {visibleSkills.map((skill, idx) => (
-            <motion.article
-              key={`${selectedCategory}-${skill.name}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.22,
-                delay: idx * 0.03,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="group border border-border-subtle bg-surface p-4 transition-colors hover:border-ink"
-            >
-              <div className="flex items-center gap-3">
-                <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated text-ink transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-ink-inverse">
-                  <TechLogo name={skill.name} className="h-4 w-4" />
-                </div>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+            <span>{selectedCategory}</span>
+            <span>
+              {String(visibleSkills.length).padStart(2, "0")} Items — Hover or
+              Tap to Reveal
+            </span>
+          </div>
 
-                <h3 className="text-sm font-medium leading-snug text-ink">
-                  {skill.name}
-                </h3>
-              </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {visibleSkills.map((skill, idx) => {
+              const num = String(idx + 1).padStart(2, "0");
+              const isRevealed = activeCardIndex === idx;
 
-              {skill.description ? (
-                <p className="mt-3 text-xs leading-relaxed text-ink-secondary">
-                  {skill.description}
-                </p>
-              ) : null}
+              return (
+                <motion.button
+                  key={`${selectedCategory}-${skill.name}`}
+                  type="button"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  whileHover={{ y: -6 }}
+                  transition={{
+                    duration: 0.25,
+                    delay: idx * 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  onMouseEnter={() => setActiveCardIndex(idx)}
+                  onMouseLeave={() => setActiveCardIndex(null)}
+                  onFocus={() => setActiveCardIndex(idx)}
+                  onBlur={() => setActiveCardIndex(null)}
+                  onClick={() =>
+                    setActiveCardIndex((prev) => (prev === idx ? null : idx))
+                  }
+                  aria-expanded={isRevealed}
+                  className={cn(
+                    "group relative flex min-h-[250px] flex-col justify-between overflow-hidden border p-5 text-left transition-colors duration-300",
+                    idx % 2 === 1 && "xl:mt-5",
+                    isRevealed
+                      ? "border-ink bg-surface-elevated shadow-xl"
+                      : "border-border-subtle bg-surface hover:border-ink",
+                  )}
+                >
+                  {/* Top metadata row */}
+                  <div className="relative z-10 flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
+                    <span className="truncate pr-2">{selectedCategory}</span>
+                    <span
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full transition-colors",
+                        isRevealed ? "bg-ink" : "bg-border-strong",
+                      )}
+                    />
+                  </div>
 
-              {skill.projectSlugs && skill.projectSlugs.length > 0 ? (
-                <div className="mt-3 flex flex-wrap gap-2 border-t border-border-subtle pt-2.5">
-                  {skill.projectSlugs.map((slug) => (
-                    <Link
-                      key={slug}
-                      href={`/projects/${slug}`}
-                      className="inline-flex items-center gap-0.5 font-mono text-[11px] text-ink-muted underline underline-offset-4 hover:text-ink"
+                  {/* Center Stage: Index Number at rest -> Tech Logo + Description on hover/tap */}
+                  <div className="relative z-10 my-auto flex w-full flex-col items-center justify-center py-4 text-center">
+                    {/* Resting giant index number */}
+                    <div
+                      className={cn(
+                        "transition-all duration-300",
+                        isRevealed
+                          ? "pointer-events-none scale-75 opacity-0"
+                          : "scale-100 opacity-100",
+                      )}
                     >
-                      <span>{slug}</span>
-                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-            </motion.article>
-          ))}
+                      <span className="font-serif text-6xl font-bold leading-none tracking-tight text-ink/20">
+                        {num}
+                      </span>
+                      <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
+                        • Hover to Reveal
+                      </p>
+                    </div>
+
+                    {/* Revealed Logo + Orbital Ring + Description */}
+                    <div
+                      className={cn(
+                        "absolute inset-0 flex flex-col items-center justify-center transition-all duration-300",
+                        isRevealed
+                          ? "scale-100 opacity-100"
+                          : "pointer-events-none scale-90 opacity-0",
+                      )}
+                    >
+                      <div className="relative flex h-16 w-16 items-center justify-center">
+                        <span
+                          className="animate-ambient-spin absolute inset-0 rounded-full border border-dashed border-ink/40"
+                          aria-hidden="true"
+                        />
+                        <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-ink bg-ink text-ink-inverse">
+                          <TechLogo name={skill.name} className="h-5 w-5" />
+                        </div>
+                      </div>
+
+                      {skill.description ? (
+                        <p className="mt-3 line-clamp-3 text-[11px] leading-relaxed text-ink-secondary">
+                          {skill.description}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  {/* Bottom Name + Number Footer */}
+                  <div className="relative z-10 flex w-full items-baseline justify-between gap-2 border-t border-border-subtle pt-3">
+                    <h3 className="truncate text-sm font-medium text-ink">
+                      {skill.name}
+                    </h3>
+                    <span className="shrink-0 font-mono text-[11px] text-ink-muted">
+                      {num}
+                    </span>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
         </div>
       ) : null}
     </div>

@@ -13,6 +13,7 @@ function toSectionId(title: string): string {
 export async function getProjectCaseStudySections(
   slug: string,
 ): Promise<ProjectCaseStudySection[]> {
+  "use cache";
   const safeSlug = path.basename(slug);
   const filePath = path.join(
     process.cwd(),

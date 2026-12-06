@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 type HoverTargetKind = "default" | "card" | "interactive";
 
 export function AmbientBackground() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pointerPosRef = useRef({ x: -1000, y: -1000, active: false });
+
   const [cursorVisible, setCursorVisible] = useState(false);
   const [hoverKind, setHoverKind] = useState<HoverTargetKind>("default");
   const [pressed, setPressed] = useState(false);
@@ -16,6 +19,7 @@ export function AmbientBackground() {
   const frameX = useSpring(rawX, { stiffness: 420, damping: 32, mass: 0.3 });
   const frameY = useSpring(rawY, { stiffness: 420, damping: 32, mass: 0.3 });
 
+  // Interactive cursor reticle tracking (fine pointers only)
   useEffect(() => {
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
     if (!isFinePointer) return;
@@ -23,6 +27,11 @@ export function AmbientBackground() {
     const handlePointerMove = (event: PointerEvent) => {
       rawX.set(event.clientX);
       rawY.set(event.clientY);
+      pointerPosRef.current = {
+        x: event.clientX,
+        y: event.clientY,
+        active: true,
+      };
       setCursorVisible(true);
 
       const target = event.target as HTMLElement | null;
@@ -46,7 +55,10 @@ export function AmbientBackground() {
 
     const handlePointerDown = () => setPressed(true);
     const handlePointerUp = () => setPressed(false);
-    const handleMouseLeave = () => setCursorVisible(false);
+    const handleMouseLeave = () => {
+      setCursorVisible(false);
+      pointerPosRef.current.active = false;
+    };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
@@ -61,11 +73,109 @@ export function AmbientBackground() {
     };
   }, [rawX, rawY]);
 
-  const neutralGridStyle = {
-    backgroundImage:
-      "linear-gradient(to right, rgba(128, 128, 128, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(128, 128, 128, 0.1) 1px, transparent 1px)",
-    backgroundSize: "64px 64px",
-  };
+  // Procedural monochrome flow-contour canvas shader
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    let width = 0;
+    let height = 0;
+    let rafId = 0;
+    let time = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    const LINE_COUNT = 13;
+    const STEP_X = 20;
+    const INTERACT_RADIUS = 210;
+
+    const drawFrame = (t: number) => {
+      ctx.clearRect(0, 0, width, height);
+
+      const { x: mx, y: my, active } = pointerPosRef.current;
+
+      for (let i = 0; i < LINE_COUNT; i++) {
+        const ratio = i / (LINE_COUNT - 1);
+        const baseY = height * (0.08 + ratio * 0.84);
+        const phase = i * 0.55;
+        const alpha = 0.065 + Math.sin(ratio * Math.PI) * 0.065;
+
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(130, 130, 130, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1;
+
+        for (let x = 0; x <= width + STEP_X; x += STEP_X) {
+          const wave1 = Math.sin(x * 0.0032 + t * 0.9 + phase) * 24;
+          const wave2 = Math.cos(x * 0.0068 - t * 0.65 + phase * 1.4) * 12;
+          const wave3 = Math.sin(x * 0.0014 + t * 0.35 - ratio * 2.2) * 18;
+          let y = baseY + wave1 + wave2 + wave3;
+
+          if (active) {
+            const dx = x - mx;
+            const dy = y - my;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < INTERACT_RADIUS * INTERACT_RADIUS) {
+              const dist = Math.sqrt(distSq);
+              const force = (1 - dist / INTERACT_RADIUS) ** 2;
+              const push = (dy >= 0 ? 1 : -1) * force * 38;
+              y += push;
+            }
+          }
+
+          if (x === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+
+        ctx.stroke();
+      }
+    };
+
+    if (reducedMotion) {
+      drawFrame(0);
+      return () => {
+        window.removeEventListener("resize", resize);
+      };
+    }
+
+    let lastTimestamp = performance.now();
+    const renderLoop = (now: number) => {
+      if (!document.hidden) {
+        const dt = Math.min((now - lastTimestamp) / 1000, 0.05);
+        time += dt;
+        drawFrame(time);
+      }
+      lastTimestamp = now;
+      rafId = window.requestAnimationFrame(renderLoop);
+    };
+
+    rafId = window.requestAnimationFrame(renderLoop);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
 
   const frameScale = pressed
     ? 0.8
@@ -83,16 +193,10 @@ export function AmbientBackground() {
       className="pointer-events-none fixed inset-0 z-[15] overflow-hidden"
       aria-hidden="true"
     >
-      {/* Continuous drifting editorial grid */}
-      <div
-        className="animate-ambient-grid absolute -inset-16 opacity-60"
-        style={neutralGridStyle}
-      />
+      {/* Procedural interactive monochrome wave-contour canvas shader */}
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      {/* Single lightweight editorial geometric hairline */}
-      <div className="animate-ambient-spin absolute left-1/2 top-1/2 h-[34rem] w-[34rem] rounded-full border border-dashed border-neutral-500/20" />
-
-      {/* Sharp dual-contrast monochrome editorial reticle (visible on both light & dark sections) */}
+      {/* Sharp dual-contrast monochrome editorial reticle */}
       <motion.div
         style={{
           x: frameX,

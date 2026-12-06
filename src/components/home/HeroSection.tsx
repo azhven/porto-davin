@@ -12,7 +12,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ profile }: HeroSectionProps) {
   return (
-    <section className="editorial-grid-bg border-b border-border-subtle py-16 md:py-24 lg:py-28">
+    <section className="editorial-grid-bg py-16 md:py-24 lg:py-28">
       <div className="editorial-container grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Editorial Introduction */}
         <motion.div
@@ -25,7 +25,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
             {profile.positioning}
           </p>
 
-          <h1 className="mt-5 font-serif text-6xl leading-[0.94] tracking-tight text-ink sm:text-7xl md:text-8xl lg:text-[7rem]">
+          <h1 className="mt-5 font-serif text-6xl font-bold leading-[0.94] tracking-tight text-ink sm:text-7xl md:text-8xl lg:text-[7rem]">
             {profile.nickname}
             <span className="ml-3 align-baseline font-mono text-sm uppercase tracking-[0.25em] text-ink-muted">
               [{profile.wordmark}]

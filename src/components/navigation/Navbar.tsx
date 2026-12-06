@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Download, FileText, Menu, X } from "lucide-react";
+import { DepLogo } from "@/components/global/DepLogo";
 import { ThemeToggle } from "@/components/global/ThemeToggle";
 import { cn } from "@/lib/cn";
 
@@ -26,13 +27,23 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const lastScrollY = useRef(0);
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   // Desktop smart navbar: visible at top, hides on scroll down, reappears on scroll up
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
+      setScrolled(currentY > 40);
+
       if (currentY < 48) {
         setNavVisible(true);
       } else if (currentY - lastScrollY.current > 8) {
@@ -43,6 +54,7 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
       lastScrollY.current = currentY;
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -75,25 +87,51 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
 
   return (
     <>
+      {/* Persistent top-edge reading progress hairline (remains visible even when Navbar hides) */}
+      <motion.div
+        style={{ scaleX: smoothProgress, transformOrigin: "left center" }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-[2px] bg-ink"
+        aria-hidden="true"
+      />
+
       <motion.header
         initial={false}
-        animate={{ y: navVisible || mobileOpen ? 0 : "-100%" }}
+        animate={{ y: navVisible || mobileOpen ? 0 : "-120%" }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-surface/90 backdrop-blur-md"
+        className="pointer-events-none fixed inset-x-0 top-3.5 z-50 px-3 sm:px-6 lg:px-8"
       >
-        <div className="editorial-container flex h-[var(--nav-height)] items-center justify-between gap-4">
+        <div
+          className={cn(
+            "pointer-events-auto relative mx-auto flex h-14 items-center justify-between gap-4 overflow-hidden rounded-2xl border backdrop-blur-md transition-[max-width,background-color,box-shadow,border-color] duration-300 ease-out sm:px-5 px-4",
+            scrolled
+              ? "max-w-5xl border-border-strong bg-surface/90 shadow-lg"
+              : "max-w-[1360px] border-border-strong/70 bg-surface/80 shadow-sm",
+          )}
+        >
           {/* Brand Wordmark */}
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className="group flex items-baseline gap-2.5 focus-visible:outline-offset-4"
+            className="group flex items-center gap-2.5 focus-visible:outline-offset-4"
             aria-label={`${nickname} — Home`}
           >
-            <span className="font-serif text-2xl tracking-tight text-ink transition-opacity group-hover:opacity-75">
+            <motion.span
+              whileHover={{ rotate: -6, scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 400, damping: 22 }}
+              className="inline-flex"
+            >
+              <DepLogo className="h-6 w-6 text-ink" />
+            </motion.span>
+            <span className="font-serif text-lg font-bold tracking-tight text-ink transition-opacity group-hover:opacity-75">
               {wordmark}
             </span>
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted sm:inline">
-              / {nickname}
+            <span className="hidden items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted sm:inline-flex">
+              <span>/ {nickname}</span>
+              <span
+                className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-ink"
+                aria-hidden="true"
+              />
             </span>
           </Link>
 
@@ -101,7 +139,7 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
           <nav
             aria-label="Primary navigation"
             onMouseLeave={() => setHoveredHref(null)}
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-6 lg:flex"
           >
             {NAV_ITEMS.map((item) => {
               const active = isRouteActive(item.href);
@@ -116,44 +154,44 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
                   onBlur={() => setHoveredHref(null)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative px-3.5 py-2 text-sm transition-colors",
+                    "relative py-2 text-sm transition-colors",
                     active
-                      ? "font-medium text-ink"
+                      ? "font-semibold text-ink"
                       : "text-ink-muted hover:text-ink",
                   )}
                 >
-                  {/* Sliding subtle architectural hover block */}
-                  {hovered ? (
-                    <motion.span
-                      layoutId="navbar-hover-frame"
-                      transition={{
-                        type: "spring",
-                        stiffness: 460,
-                        damping: 36,
-                      }}
-                      className="absolute inset-0 rounded-[var(--radius-control)] border border-border-subtle bg-surface-secondary/75"
-                      aria-hidden="true"
-                    />
-                  ) : null}
-
                   <motion.span
                     className="relative z-10 inline-block"
-                    animate={{ y: hovered && !active ? -0.5 : 0 }}
+                    animate={{ y: hovered && !active ? -1 : 0 }}
                     transition={{ duration: 0.15 }}
                   >
                     {item.label}
                   </motion.span>
 
-                  {/* Sliding architectural underline */}
+                  {/* Soft hover underline for inactive items */}
+                  {hovered && !active ? (
+                    <motion.span
+                      layoutId="navbar-hover-line"
+                      transition={{
+                        type: "spring",
+                        stiffness: 460,
+                        damping: 36,
+                      }}
+                      className="pointer-events-none absolute inset-x-0 bottom-0.5 h-[1.5px] bg-border-strong"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+
+                  {/* Active sliding editorial underline */}
                   {active ? (
                     <motion.span
-                      layoutId="navbar-active-rule"
+                      layoutId="navbar-active-line"
                       transition={{
                         type: "spring",
                         stiffness: 420,
-                        damping: 34,
+                        damping: 32,
                       }}
-                      className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-[1.5px] bg-ink"
+                      className="pointer-events-none absolute inset-x-0 bottom-0.5 h-[2px] bg-ink"
                       aria-hidden="true"
                     />
                   ) : null}
@@ -163,14 +201,14 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
           </nav>
 
           {/* Desktop Action Controls */}
-          <div className="hidden items-center gap-2.5 lg:flex">
-            <div className="inline-flex h-9 items-center overflow-hidden rounded-[var(--radius-control)] border border-border-subtle">
+          <div className="hidden items-center gap-2 lg:flex">
+            <div className="inline-flex h-9 items-center overflow-hidden rounded-xl border border-border-subtle bg-surface-elevated">
               <a
                 href={cvPath}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Preview CV in new tab"
-                className="inline-flex h-full items-center gap-1.5 px-3 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:bg-surface-secondary"
+                className="inline-flex h-full items-center gap-1.5 px-3 text-xs font-medium text-ink transition-colors hover:bg-surface-secondary"
               >
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>CV</span>
@@ -180,9 +218,12 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
                 download="Davin-CV.pdf"
                 aria-label="Download CV PDF"
                 title="Download CV PDF"
-                className="inline-flex h-full items-center border-l border-border-subtle px-2.5 text-ink-secondary transition-colors hover:bg-surface-secondary hover:text-ink"
+                className="group inline-flex h-full items-center border-l border-border-subtle px-2.5 text-ink-secondary transition-colors hover:bg-ink hover:text-ink-inverse"
               >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <Download
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
             </div>
 
@@ -198,7 +239,7 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-overlay"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] border border-border-subtle bg-surface-elevated text-ink transition-colors hover:border-border-strong"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-surface-elevated text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ink-inverse"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -224,9 +265,12 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
-                className="font-serif text-2xl tracking-tight text-ink"
+                className="flex items-center gap-2.5 font-serif text-2xl font-bold tracking-tight text-ink"
               >
-                {wordmark} <span className="text-ink-muted">/ {nickname}</span>
+                <DepLogo className="h-6 w-6 text-ink" />
+                <span>
+                  {wordmark} <span className="font-normal text-ink-muted">/ {nickname}</span>
+                </span>
               </Link>
               <button
                 type="button"
@@ -257,16 +301,22 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
-                          "group flex items-baseline gap-4 py-1 font-serif text-5xl tracking-tight transition-colors sm:text-6xl",
+                          "group flex items-baseline gap-4 py-1 font-serif text-5xl font-semibold tracking-tight transition-colors sm:text-6xl",
                           active
-                            ? "italic text-ink"
+                            ? "text-ink"
                             : "text-ink-muted hover:text-ink",
                         )}
                       >
                         <span className="font-mono text-xs tracking-widest text-ink-muted">
                           0{idx + 1}
                         </span>
-                        <span>{item.label}</span>
+                        <span
+                          className={cn(
+                            active && "bg-ink px-3 py-0.5 text-ink-inverse",
+                          )}
+                        >
+                          {item.label}
+                        </span>
                       </Link>
                     </motion.li>
                   );
