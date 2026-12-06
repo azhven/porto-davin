@@ -14,8 +14,8 @@
   --ink-inverse: #fafafa;
 
   /* Borders & dividers */
-  --border-subtle: #e5e5e5;
-  --border-strong: #d4d4d4;
+  --border-subtle: #dddddd;
+  --border-strong: #bdbdbd;
   --border-focus: #0a0a0a;
 
   /* Editorial grid & subtle texture */
@@ -44,8 +44,8 @@ html.dark {
   --ink-muted: #8a8a8a;
   --ink-inverse: #0a0a0a;
 
-  --border-subtle: #262626;
-  --border-strong: #3a3a3a;
+  --border-subtle: #303030;
+  --border-strong: #484848;
   --border-focus: #fafafa;
 
   --grid-line: rgba(250, 250, 250, 0.05);

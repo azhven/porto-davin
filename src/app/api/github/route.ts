@@ -20,6 +20,9 @@ interface RawGitHubRepo {
 }
 
 let memoryCache: GitHubCacheEntry | null = null;
+const MIN_REFRESH_COOLDOWN_MS = 60 * 1000;
+const GITHUB_FETCH_TIMEOUT_MS = 8000;
+const VALID_REPO_SLUG = /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/;
 
 export async function GET(request: Request) {
   const config = getGitHubConfig();
@@ -42,11 +45,15 @@ export async function GET(request: Request) {
   const ttlMs = Math.max(config.cacheTtlSeconds || 3600, 60) * 1000;
   const now = Date.now();
 
+  const cacheAgeMs = memoryCache ? now - memoryCache.fetchedAt : Infinity;
+  const isSameCache = Boolean(memoryCache && memoryCache.key === cacheKey);
+
+  // Enforce cooldown on ?refresh=1 to prevent unauthenticated GitHub API quota exhaustion
   if (
-    !forceRefresh &&
+    isSameCache &&
     memoryCache &&
-    memoryCache.key === cacheKey &&
-    now - memoryCache.fetchedAt < ttlMs
+    ((!forceRefresh && cacheAgeMs < ttlMs) ||
+      (forceRefresh && cacheAgeMs < MIN_REFRESH_COOLDOWN_MS))
   ) {
     return NextResponse.json({
       configured: true,
@@ -70,9 +77,14 @@ export async function GET(request: Request) {
           ? repoEntry
           : `${username}/${repoEntry}`;
 
+        if (!VALID_REPO_SLUG.test(slug)) {
+          throw new Error("Invalid repository slug");
+        }
+
         const response = await fetch(`https://api.github.com/repos/${slug}`, {
           headers,
           cache: "no-store",
+          signal: AbortSignal.timeout(GITHUB_FETCH_TIMEOUT_MS),
         });
 
         if (!response.ok) {

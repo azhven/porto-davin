@@ -8,18 +8,19 @@ type HoverTargetKind = "default" | "card" | "interactive";
 export function AmbientBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const pointerPosRef = useRef({ x: -1000, y: -1000, active: false });
+  const hoverKindRef = useRef<HoverTargetKind>("default");
 
-  const [cursorVisible, setCursorVisible] = useState(false);
   const [hoverKind, setHoverKind] = useState<HoverTargetKind>("default");
   const [pressed, setPressed] = useState(false);
 
   const rawX = useMotionValue(-200);
   const rawY = useMotionValue(-200);
+  const cursorOpacity = useMotionValue(0);
 
   const frameX = useSpring(rawX, { stiffness: 420, damping: 32, mass: 0.3 });
   const frameY = useSpring(rawY, { stiffness: 420, damping: 32, mass: 0.3 });
 
-  // Interactive cursor reticle tracking (fine pointers only)
+  // Interactive cursor reticle tracking (fine pointers only, zero re-renders on pointermove)
   useEffect(() => {
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
     if (!isFinePointer) return;
@@ -27,53 +28,59 @@ export function AmbientBackground() {
     const handlePointerMove = (event: PointerEvent) => {
       rawX.set(event.clientX);
       rawY.set(event.clientY);
-      pointerPosRef.current = {
-        x: event.clientX,
-        y: event.clientY,
-        active: true,
-      };
-      setCursorVisible(true);
+      if (cursorOpacity.get() !== 1) {
+        cursorOpacity.set(1);
+      }
+      pointerPosRef.current.x = event.clientX;
+      pointerPosRef.current.y = event.clientY;
+      pointerPosRef.current.active = true;
+    };
 
+    const handlePointerOver = (event: PointerEvent) => {
       const target = event.target as HTMLElement | null;
-      if (!target) {
-        setHoverKind("default");
-        return;
+      let nextKind: HoverTargetKind = "default";
+
+      if (target) {
+        if (
+          target.closest(
+            'a, button, input, select, textarea, [role="button"], [tabindex]',
+          )
+        ) {
+          nextKind = "interactive";
+        } else if (target.closest("article")) {
+          nextKind = "card";
+        }
       }
 
-      if (
-        target.closest(
-          'a, button, input, select, textarea, [role="button"], [tabindex]',
-        )
-      ) {
-        setHoverKind("interactive");
-      } else if (target.closest("article")) {
-        setHoverKind("card");
-      } else {
-        setHoverKind("default");
+      if (nextKind !== hoverKindRef.current) {
+        hoverKindRef.current = nextKind;
+        setHoverKind(nextKind);
       }
     };
 
     const handlePointerDown = () => setPressed(true);
     const handlePointerUp = () => setPressed(false);
     const handleMouseLeave = () => {
-      setCursorVisible(false);
+      cursorOpacity.set(0);
       pointerPosRef.current.active = false;
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerover", handlePointerOver, { passive: true });
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
     window.addEventListener("pointerup", handlePointerUp, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerover", handlePointerOver);
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("pointerup", handlePointerUp);
       document.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [rawX, rawY]);
+  }, [rawX, rawY, cursorOpacity]);
 
-  // Procedural monochrome flow-contour canvas shader
+  // Procedural monochrome flow-contour canvas shader (30fps throttled, paused on scroll & hidden tab)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -88,24 +95,28 @@ export function AmbientBackground() {
     let height = 0;
     let rafId = 0;
     let time = 0;
+    let isScrolling = false;
+    let scrollTimer = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // DPR 1 is visually identical for thin translucent lines and cuts fill cost ~55%
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      canvas.width = width;
+      canvas.height = height;
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
     };
 
     resize();
     window.addEventListener("resize", resize, { passive: true });
 
-    const LINE_COUNT = 13;
-    const STEP_X = 20;
-    const INTERACT_RADIUS = 210;
+    const LINE_COUNT = 10;
+    const STEP_X = 32;
+    const INTERACT_RADIUS = 200;
+    const INTERACT_RADIUS_SQ = INTERACT_RADIUS * INTERACT_RADIUS;
+    const FRAME_INTERVAL = 1000 / 30;
 
     const drawFrame = (t: number) => {
       ctx.clearRect(0, 0, width, height);
@@ -115,7 +126,7 @@ export function AmbientBackground() {
       for (let i = 0; i < LINE_COUNT; i++) {
         const ratio = i / (LINE_COUNT - 1);
         const baseY = height * (0.08 + ratio * 0.84);
-        const phase = i * 0.55;
+        const phase = i * 0.62;
         const alpha = 0.065 + Math.sin(ratio * Math.PI) * 0.065;
 
         ctx.beginPath();
@@ -132,7 +143,7 @@ export function AmbientBackground() {
             const dx = x - mx;
             const dy = y - my;
             const distSq = dx * dx + dy * dy;
-            if (distSq < INTERACT_RADIUS * INTERACT_RADIUS) {
+            if (distSq < INTERACT_RADIUS_SQ) {
               const dist = Math.sqrt(distSq);
               const force = (1 - dist / INTERACT_RADIUS) ** 2;
               const push = (dy >= 0 ? 1 : -1) * force * 38;
@@ -159,21 +170,61 @@ export function AmbientBackground() {
     }
 
     let lastTimestamp = performance.now();
+    let lastDrawTimestamp = 0;
+
     const renderLoop = (now: number) => {
-      if (!document.hidden) {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
+
+      if (!isScrolling && now - lastDrawTimestamp >= FRAME_INTERVAL) {
         const dt = Math.min((now - lastTimestamp) / 1000, 0.05);
         time += dt;
         drawFrame(time);
+        lastDrawTimestamp = now;
       }
       lastTimestamp = now;
       rafId = window.requestAnimationFrame(renderLoop);
     };
 
-    rafId = window.requestAnimationFrame(renderLoop);
+    const startLoop = () => {
+      if (!rafId && !document.hidden) {
+        lastTimestamp = performance.now();
+        rafId = window.requestAnimationFrame(renderLoop);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else {
+        startLoop();
+      }
+    };
+
+    const handleScroll = () => {
+      isScrolling = true;
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        isScrolling = false;
+      }, 120);
+    };
+
+    drawFrame(0);
+    startLoop();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.clearTimeout(scrollTimer);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
@@ -201,16 +252,15 @@ export function AmbientBackground() {
         style={{
           x: frameX,
           y: frameY,
+          opacity: cursorOpacity,
           translateX: "-50%",
           translateY: "-50%",
         }}
         animate={{
-          opacity: cursorVisible ? 1 : 0,
           scale: frameScale,
           rotate: frameRotate,
         }}
         transition={{
-          opacity: { duration: 0.15 },
           scale: { type: "spring", stiffness: 380, damping: 28 },
           rotate: { type: "spring", stiffness: 320, damping: 26 },
         }}

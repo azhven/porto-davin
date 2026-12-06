@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DepLogo } from "@/components/global/DepLogo";
 
@@ -19,7 +19,8 @@ export function InitialLoader({
 }: InitialLoaderProps) {
   const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
-  const [progress, setProgress] = useState(0);
+  const progressTextRef = useRef<HTMLSpanElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -30,21 +31,34 @@ export function InitialLoader({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const durationMs = 1150;
+    const durationMs = 950;
     const start = performance.now();
     let rafId = 0;
+    let hideTimer = 0;
+    let lastPct = -1;
 
     const tick = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(1, elapsed / durationMs);
-      // Smooth ease-out curve for the percentage counter
+      // Smooth ease-out curve updated directly on DOM refs (zero React re-renders)
       const eased = 1 - Math.pow(1 - t, 3);
-      setProgress(Math.round(eased * 100));
+      const pct = Math.round(eased * 100);
+
+      if (pct !== lastPct) {
+        lastPct = pct;
+        if (progressTextRef.current) {
+          progressTextRef.current.textContent = `${String(pct).padStart(3, "0")}%`;
+        }
+      }
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${eased.toFixed(4)})`;
+      }
 
       if (t < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
-        window.setTimeout(() => setVisible(false), 180);
+        hideTimer = window.setTimeout(() => setVisible(false), 140);
       }
     };
 
@@ -59,6 +73,7 @@ export function InitialLoader({
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.clearTimeout(hideTimer);
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = prevOverflow;
     };
@@ -156,15 +171,19 @@ export function InitialLoader({
           <div className="relative z-10 space-y-3">
             <div className="flex items-end justify-between font-mono text-xs text-neutral-400">
               <span className="uppercase tracking-[0.2em]">Initializing</span>
-              <span className="text-2xl font-normal tabular-nums text-[#fafafa] sm:text-3xl">
-                {String(progress).padStart(3, "0")}%
+              <span
+                ref={progressTextRef}
+                className="text-2xl font-normal tabular-nums text-[#fafafa] sm:text-3xl"
+              >
+                000%
               </span>
             </div>
 
             <div className="h-[1px] w-full overflow-hidden bg-neutral-800">
               <div
-                className="h-full bg-[#fafafa] transition-[width] duration-75 ease-out"
-                style={{ width: `${progress}%` }}
+                ref={progressBarRef}
+                className="h-full w-full origin-left bg-[#fafafa] will-change-transform"
+                style={{ transform: "scaleX(0)" }}
               />
             </div>
           </div>

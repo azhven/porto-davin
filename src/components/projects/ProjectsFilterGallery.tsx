@@ -163,10 +163,7 @@ export function ProjectsFilterGallery({
             />
           ) : filtered.length === 0 ? (
             <div className="border border-dashed border-border-strong bg-surface-elevated p-10 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-                No Matching Projects
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-ink">
+              <h2 className="font-serif text-3xl text-ink">
                 No projects match your current search or filters.
               </h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-ink-secondary">

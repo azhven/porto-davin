@@ -14,13 +14,13 @@ export function NotFoundView() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-2xl"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-            Error — Resource Not Found
-          </p>
-          <h1 className="mt-4 font-serif text-8xl leading-none tracking-tight text-ink sm:text-9xl">
+          <h1 className="font-serif text-8xl leading-none tracking-tight text-ink sm:text-9xl">
             404
           </h1>
-          <p className="mt-6 font-serif text-2xl italic text-ink-secondary sm:text-3xl">
+          <p className="mt-3 font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+            Error — Resource Not Found
+          </p>
+          <p className="mt-4 font-serif text-2xl italic text-ink-secondary sm:text-3xl">
             This route drifted outside the portfolio index.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-ink-muted">

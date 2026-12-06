@@ -57,12 +57,14 @@ export default function AboutPage() {
       >
         <div className="editorial-container grid items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-              01 — Personal Narrative
-            </p>
-            <h2 className="mt-4 font-serif text-4xl leading-tight text-ink sm:text-5xl">
-              Learning by building, <span className="italic">researching</span>,
-              and collaborating.
+            <h2 className="flex items-baseline gap-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">
+              <span className="font-mono text-xs font-medium tracking-[0.18em] text-ink-muted sm:text-sm">
+                01/
+              </span>
+              <span>
+                Learning by building,{" "}
+                <span className="italic">researching</span>, and collaborating.
+              </span>
             </h2>
             <p className="mt-6 text-base leading-relaxed text-ink-secondary">
               {profile.bio}
@@ -113,12 +115,17 @@ export default function AboutPage() {
         className="section-inverse scroll-mt-28 border-b border-border-subtle bg-surface/95 text-ink py-16 md:py-20"
       >
         <div className="editorial-container">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-            02 — Academic Background
-          </p>
-          <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">
-            Education
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-subtle pb-4">
+            <h2 className="flex items-baseline gap-3 font-serif text-4xl text-ink sm:text-5xl">
+              <span className="font-mono text-xs font-medium tracking-[0.18em] text-ink-muted sm:text-sm">
+                02/
+              </span>
+              <span>Education</span>
+            </h2>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+              Academic Background
+            </span>
+          </div>
 
           <div className="mt-10">
             {education.items.length === 0 ? (
@@ -165,7 +172,7 @@ export default function AboutPage() {
                           {edu.relevantCourses.map((course) => (
                             <span
                               key={course}
-                              className="border border-border-subtle px-2.5 py-1 font-mono text-xs text-ink-secondary"
+                              className="rounded-[var(--radius-control)] bg-surface-elevated px-2.5 py-1 font-mono text-xs text-ink-secondary"
                             >
                               {course}
                             </span>
@@ -187,12 +194,19 @@ export default function AboutPage() {
         className="scroll-mt-28 border-b border-border-subtle bg-surface/85 text-ink py-16 md:py-20"
       >
         <div className="editorial-container">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-            03 — Organizations, Committees &amp; Activities
-          </p>
-          <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">
-            Experience <span className="italic">Timeline</span>
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-subtle pb-4">
+            <h2 className="flex items-baseline gap-3 font-serif text-4xl text-ink sm:text-5xl">
+              <span className="font-mono text-xs font-medium tracking-[0.18em] text-ink-muted sm:text-sm">
+                03/
+              </span>
+              <span>
+                Experience <span className="italic">Timeline</span>
+              </span>
+            </h2>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+              Organizations &amp; Activities
+            </span>
+          </div>
 
           <div className="mt-10">
             <ExperienceTimeline items={experience.items} />
@@ -206,12 +220,19 @@ export default function AboutPage() {
         className="section-inverse scroll-mt-28 border-b border-border-subtle bg-surface/95 text-ink py-16 md:py-20"
       >
         <div className="editorial-container">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-            04 — Categorized Capabilities
-          </p>
-          <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">
-            Skills &amp; <span className="italic">Technologies</span>
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-subtle pb-4">
+            <h2 className="flex items-baseline gap-3 font-serif text-4xl text-ink sm:text-5xl">
+              <span className="font-mono text-xs font-medium tracking-[0.18em] text-ink-muted sm:text-sm">
+                04/
+              </span>
+              <span>
+                Skills &amp; <span className="italic">Technologies</span>
+              </span>
+            </h2>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+              Categorized Capabilities
+            </span>
+          </div>
 
           <div className="mt-10">
             <SkillsShowcase

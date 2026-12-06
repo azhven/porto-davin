@@ -44,12 +44,27 @@ export function sanitizeTextInput(value: string, preserveNewlines = false): stri
 export function validateContactForm(
   raw: Partial<ContactFormInput>,
 ): ContactValidationResult {
-  const isSpam = Boolean(raw.website && raw.website.trim().length > 0);
+  const safeRaw =
+    typeof raw === "object" && raw !== null ? raw : ({} as Partial<ContactFormInput>);
 
-  const name = sanitizeTextInput(String(raw.name ?? ""));
-  const email = sanitizeTextInput(String(raw.email ?? "")).toLowerCase();
-  const category = sanitizeTextInput(String(raw.category ?? ""));
-  const message = sanitizeTextInput(String(raw.message ?? ""), true);
+  const isSpam =
+    typeof safeRaw.website === "string"
+      ? safeRaw.website.trim().length > 0
+      : Boolean(safeRaw.website);
+
+  const name = sanitizeTextInput(
+    typeof safeRaw.name === "string" ? safeRaw.name : "",
+  );
+  const email = sanitizeTextInput(
+    typeof safeRaw.email === "string" ? safeRaw.email : "",
+  ).toLowerCase();
+  const category = sanitizeTextInput(
+    typeof safeRaw.category === "string" ? safeRaw.category : "",
+  );
+  const message = sanitizeTextInput(
+    typeof safeRaw.message === "string" ? safeRaw.message : "",
+    true,
+  );
 
   const errors: ContactValidationResult["errors"] = {};
 

@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { EditorialActionButton } from "@/components/global/EditorialActionButton";
 import { EditorialReveal } from "@/components/global/EditorialReveal";
 import { SocialIcon } from "@/components/global/SocialIcon";
 import type { SocialLinkItem } from "@/types/portfolio";
@@ -30,19 +30,18 @@ export function ContactCtaSection({
         <EditorialReveal>
           <div
             ref={blockRef}
-            className="grid items-end gap-8 border border-border-subtle bg-surface-elevated p-8 md:grid-cols-12 md:p-14"
+            className="grid items-end gap-8 rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated p-8 md:grid-cols-12 md:p-14"
           >
             <div className="md:col-span-8">
-              <motion.p
-                initial={false}
-                animate={shown ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
-                transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted"
-              >
-                {index} — Opportunities
-              </motion.p>
-
-              <h2 className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-ink sm:text-6xl md:text-7xl">
+              <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-ink sm:text-6xl md:text-7xl">
+                <motion.span
+                  initial={false}
+                  animate={shown ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }}
+                  transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                  className="mr-1 font-mono text-xs font-medium tracking-[0.18em] text-ink-muted sm:text-sm"
+                >
+                  {index}/
+                </motion.span>
                 {["Open", "for"].map((word, idx) => (
                   <span key={word} className="inline-block overflow-hidden">
                     <motion.span
@@ -91,13 +90,19 @@ export function ContactCtaSection({
             </div>
 
             <div className="flex flex-col items-start gap-4 md:col-span-4 md:items-end">
-              <Link
+              <EditorialActionButton
                 href="/contact"
-                className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-control)] border border-ink bg-ink px-6 text-sm font-medium text-ink-inverse transition-opacity hover:opacity-85"
+                variant="primary"
+                className="px-6"
+                icon={
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                }
               >
-                <span>Start a Conversation</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+                Start a Conversation
+              </EditorialActionButton>
 
               {socialLinks.length > 0 ? (
                 <div className="flex flex-wrap gap-2.5">

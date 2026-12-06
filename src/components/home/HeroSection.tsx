@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, ExternalLink } from "lucide-react";
+import { EditorialActionButton } from "@/components/global/EditorialActionButton";
 import { PortraitPlaceholder } from "@/components/global/PortraitPlaceholder";
 import type { ProfileData } from "@/types/portfolio";
 
@@ -21,18 +21,18 @@ export function HeroSection({ profile }: HeroSectionProps) {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-7"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-            {profile.positioning}
-          </p>
-
-          <h1 className="mt-5 font-serif text-6xl font-bold leading-[0.94] tracking-tight text-ink sm:text-7xl md:text-8xl lg:text-[7rem]">
+          <h1 className="font-serif text-6xl font-bold leading-[0.94] tracking-tight text-ink sm:text-7xl md:text-8xl lg:text-[7rem]">
             {profile.nickname}
             <span className="ml-3 align-baseline font-mono text-sm uppercase tracking-[0.25em] text-ink-muted">
               [{profile.wordmark}]
             </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl font-serif text-2xl italic leading-snug text-ink-secondary sm:text-3xl">
+          <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+            {profile.positioning}
+          </p>
+
+          <p className="mt-6 max-w-2xl font-serif text-2xl font-medium leading-snug text-ink-secondary sm:text-3xl">
             “{profile.tagline}”
           </p>
 
@@ -41,32 +41,47 @@ export function HeroSection({ profile }: HeroSectionProps) {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <Link
+            <EditorialActionButton
               href="/projects"
-              className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-control)] border border-ink bg-ink px-6 text-sm font-medium text-ink-inverse transition-opacity hover:opacity-85"
+              variant="primary"
+              className="px-6"
+              icon={
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              }
             >
-              <span>Explore Projects</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+              Explore Projects
+            </EditorialActionButton>
 
-            <a
+            <EditorialActionButton
               href={profile.cvPath}
               download="Davin-CV.pdf"
-              className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-control)] border border-border-strong bg-surface px-5 text-sm font-medium text-ink transition-colors hover:bg-surface-secondary"
+              variant="secondary"
+              icon={
+                <Download
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              }
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download CV</span>
-            </a>
+              Download CV
+            </EditorialActionButton>
 
-            <a
+            <EditorialActionButton
               href={profile.cvPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-border-subtle px-4 font-mono text-xs uppercase tracking-wider text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
+              external
+              variant="ghost"
+              icon={
+                <ExternalLink
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              }
             >
-              <span>Preview CV</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+              Preview CV
+            </EditorialActionButton>
           </div>
         </motion.div>
 

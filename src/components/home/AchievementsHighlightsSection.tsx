@@ -67,16 +67,18 @@ export function AchievementsHighlightsSection({
               {highlights.map((item) => (
                 <article
                   key={item.id}
-                  className="border border-border-subtle bg-surface p-6"
+                  className="flex flex-col justify-between rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated p-6"
                 >
-                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                    <span>{item.kind}</span>
-                    <span>{item.year}</span>
+                  <div>
+                    <div className="flex items-center justify-between border-b border-border-subtle pb-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                      <span>{item.kind}</span>
+                      <span>{item.year}</span>
+                    </div>
+                    <h3 className="mt-4 font-serif text-2xl leading-[1.35] text-ink">
+                      {item.title}
+                    </h3>
                   </div>
-                  <h3 className="mt-4 font-serif text-2xl leading-snug text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-ink-secondary">{item.issuer}</p>
+                  <p className="mt-3 text-sm text-ink-secondary">{item.issuer}</p>
                 </article>
               ))}
             </div>

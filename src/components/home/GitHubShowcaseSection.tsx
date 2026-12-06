@@ -185,7 +185,7 @@ export function GitHubShowcaseSection({
           ) : (
             <div className="space-y-6">
               {/* Editorial Metadata Strip */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border border-border-subtle bg-surface-elevated px-5 py-3.5 font-mono text-xs text-ink-muted">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated px-5 py-3.5 font-mono text-xs text-ink-muted">
                 <div className="flex flex-wrap items-center gap-4">
                   <span>
                     <strong className="font-medium text-ink">
@@ -236,7 +236,7 @@ export function GitHubShowcaseSection({
               ) : null}
 
               {/* Interactive Editorial Repository Ledger */}
-              <div className="divide-y divide-border-subtle border-y border-border-subtle">
+              <div className="divide-y divide-border-subtle border-y border-border-strong">
                 {repositories.map((repo, idx) => (
                   <motion.a
                     key={repo.fullName}
@@ -264,14 +264,14 @@ export function GitHubShowcaseSection({
                       <span className="font-serif text-4xl leading-none text-ink-muted/60 transition-colors group-hover:text-ink">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span className="border border-border-subtle bg-surface px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-secondary">
-                        {repo.language || "Repo"}
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                        / {repo.language || "Repo"}
                       </span>
                     </div>
 
                     {/* Title + Description */}
                     <div className="md:col-span-6">
-                      <h3 className="font-serif text-3xl leading-tight text-ink transition-transform duration-200 group-hover:translate-x-1">
+                      <h3 className="font-serif text-3xl leading-[1.32] text-ink transition-transform duration-200 group-hover:translate-x-1">
                         {repo.name}
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">

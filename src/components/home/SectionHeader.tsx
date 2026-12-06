@@ -36,26 +36,17 @@ export function SectionHeader({
       ref={headerRef}
       className="mb-10 flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-end"
     >
-      <div>
-        <motion.div
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <motion.span
           initial={false}
-          animate={shown ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
-          transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
-          className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-ink-muted"
+          animate={shown ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+          className="font-mono text-xs text-ink-muted"
         >
-          <span>{index}</span>
-          <motion.span
-            initial={false}
-            animate={shown ? { scaleX: 1 } : { scaleX: 0 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: EDITORIAL_EASE }}
-            style={{ transformOrigin: "left center" }}
-            className="h-px w-6 bg-border-strong"
-            aria-hidden="true"
-          />
-          <span>{eyebrow}</span>
-        </motion.div>
+          {index}/
+        </motion.span>
 
-        <h2 className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 font-serif text-4xl font-semibold leading-none tracking-tight text-ink sm:text-5xl">
+        <h2 className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 font-serif text-4xl font-semibold leading-none tracking-tight text-ink sm:text-5xl">
           {titleWords.map((word, idx) => (
             <span key={`${word}-${idx}`} className="inline-block overflow-hidden">
               <motion.span
@@ -65,7 +56,7 @@ export function SectionHeader({
                 }
                 transition={{
                   duration: 0.48,
-                  delay: 0.06 + idx * 0.06,
+                  delay: 0.05 + idx * 0.06,
                   ease: EDITORIAL_EASE,
                 }}
                 className="inline-block"
@@ -96,21 +87,34 @@ export function SectionHeader({
         </h2>
       </div>
 
-      {actionLabel && actionHref ? (
-        <motion.div
-          initial={false}
-          animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-          transition={{ duration: 0.4, delay: 0.16, ease: EDITORIAL_EASE }}
-        >
-          <Link
-            href={actionHref}
-            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
+      <div className="flex items-center gap-5">
+        <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted md:inline">
+          {eyebrow}
+        </span>
+
+        {actionLabel && actionHref ? (
+          <motion.div
+            initial={false}
+            animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+            transition={{ duration: 0.4, delay: 0.16, ease: EDITORIAL_EASE }}
           >
-            <span>{actionLabel}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </motion.div>
-      ) : null}
+            <Link
+              href={actionHref}
+              className="group relative inline-flex items-center gap-1.5 py-1 font-mono text-xs uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
+            >
+              <span>{actionLabel}</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-ink transition-transform duration-300 ease-out group-hover:scale-x-100"
+                aria-hidden="true"
+              />
+            </Link>
+          </motion.div>
+        ) : null}
+      </div>
     </div>
   );
 }

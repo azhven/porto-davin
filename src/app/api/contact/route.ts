@@ -3,6 +3,8 @@ import { validateContactForm, type ContactFormInput } from "@/lib/validation";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+const MAX_TRACKED_IPS = 1000;
+const MAX_PAYLOAD_BYTES = 16 * 1024;
 
 const requestLog = new Map<string, number[]>();
 
@@ -14,8 +16,31 @@ function getClientIp(request: Request): string {
   return request.headers.get("x-real-ip")?.trim() || "local-client";
 }
 
+function pruneExpiredEntries(now: number): void {
+  if (requestLog.size <= MAX_TRACKED_IPS) return;
+  for (const [key, timestamps] of requestLog.entries()) {
+    const active = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+    if (active.length === 0) {
+      requestLog.delete(key);
+    } else {
+      requestLog.set(key, active);
+    }
+  }
+  // Evict oldest keys if still above cap
+  while (requestLog.size > MAX_TRACKED_IPS) {
+    const oldestKey = requestLog.keys().next().value;
+    if (oldestKey !== undefined) {
+      requestLog.delete(oldestKey);
+    } else {
+      break;
+    }
+  }
+}
+
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  pruneExpiredEntries(now);
+
   const timestamps = requestLog.get(ip) ?? [];
   const recent = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
 
@@ -30,6 +55,17 @@ function isRateLimited(ip: string): boolean {
 }
 
 export async function POST(request: Request) {
+  const contentLengthHeader = request.headers.get("content-length");
+  if (contentLengthHeader) {
+    const parsedLength = Number(contentLengthHeader);
+    if (Number.isFinite(parsedLength) && parsedLength > MAX_PAYLOAD_BYTES) {
+      return NextResponse.json(
+        { ok: false, error: "Request payload is too large." },
+        { status: 413 },
+      );
+    }
+  }
+
   const clientIp = getClientIp(request);
   if (isRateLimited(clientIp)) {
     return NextResponse.json(
@@ -43,7 +79,21 @@ export async function POST(request: Request) {
 
   let body: Partial<ContactFormInput>;
   try {
-    body = (await request.json()) as Partial<ContactFormInput>;
+    const rawText = await request.text();
+    if (Buffer.byteLength(rawText, "utf8") > MAX_PAYLOAD_BYTES) {
+      return NextResponse.json(
+        { ok: false, error: "Request payload is too large." },
+        { status: 413 },
+      );
+    }
+    const parsed: unknown = JSON.parse(rawText);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      return NextResponse.json(
+        { ok: false, error: "Invalid JSON request body." },
+        { status: 400 },
+      );
+    }
+    body = parsed as Partial<ContactFormInput>;
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid JSON request body." },

@@ -28,13 +28,7 @@ export function Footer({ profile, socialLinks }: FooterProps) {
         <div className="grid gap-12 md:grid-cols-12">
           {/* Editorial Headline */}
           <div className="md:col-span-6">
-            <div className="flex items-center gap-2.5">
-              <DepLogo className="h-6 w-6 text-ink" />
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-                {profile.wordmark} — {profile.nickname}
-              </p>
-            </div>
-            <h2 className="mt-4 font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-ink sm:text-6xl">
+            <h2 className="font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-ink sm:text-6xl">
               Let’s{" "}
               <span className="inline-block bg-ink px-3 py-0.5 text-ink-inverse">
                 Connect
@@ -43,13 +37,19 @@ export function Footer({ profile, socialLinks }: FooterProps) {
             <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-secondary">
               {profile.tagline}
             </p>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-ink-inverse transition-opacity hover:opacity-85"
-            >
-              <span>Get in Touch</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-xl border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-ink-inverse transition-opacity hover:opacity-85"
+              >
+                <span>Get in Touch</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+                <DepLogo className="h-5 w-5 text-ink" />
+                <span>{profile.wordmark}</span>
+              </div>
+            </div>
           </div>
 
           {/* Navigation Column */}

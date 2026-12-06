@@ -39,17 +39,17 @@ export function CurrentlyExploringSection({
                 {topics.map((topic) => (
                   <article
                     key={topic.id}
-                    className="border border-border-subtle bg-surface-elevated p-6 md:p-8"
+                    className="rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated p-6 md:p-8"
                   >
-                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                    <div className="flex items-center justify-between gap-2 border-b border-border-subtle pb-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                       <span>
                         {topic.isPrimary ? "Primary Focus" : "Active Topic"}
                       </span>
-                      <span className="border border-border-subtle px-2 py-0.5 text-ink-secondary">
-                        {topic.status}
+                      <span className="text-ink-secondary">
+                        ● {topic.status}
                       </span>
                     </div>
-                    <h3 className="mt-4 font-serif text-3xl text-ink">
+                    <h3 className="mt-4 font-serif text-2xl leading-[1.35] text-ink sm:text-3xl">
                       {topic.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
@@ -60,16 +60,21 @@ export function CurrentlyExploringSection({
               </div>
 
               {data.additionalTags.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-2 pt-2">
-                  <span className="mr-2 font-mono text-xs uppercase tracking-wider text-ink-muted">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border-subtle pt-5">
+                  <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
                     Also exploring:
                   </span>
-                  {data.additionalTags.map((tag) => (
+                  {data.additionalTags.map((tag, idx) => (
                     <span
                       key={tag}
-                      className="border border-border-subtle px-3 py-1 font-mono text-xs text-ink-secondary"
+                      className="inline-flex items-center gap-3 font-mono text-xs text-ink-secondary"
                     >
-                      {tag}
+                      {idx > 0 ? (
+                        <span className="text-border-strong" aria-hidden="true">
+                          /
+                        </span>
+                      ) : null}
+                      <span>{tag}</span>
                     </span>
                   ))}
                 </div>

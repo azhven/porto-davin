@@ -100,12 +100,17 @@ export function AchievementsAndCertifications({
         className="scroll-mt-28 border-b border-border-subtle bg-surface/85 text-ink py-16 md:py-20"
       >
         <div className={embedded ? "" : "editorial-container"}>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-            05 — Competitions &amp; Awards
-          </p>
-          <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">
-            Achievements
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-subtle pb-4">
+            <h2 className="flex items-baseline gap-3 font-serif text-4xl text-ink sm:text-5xl">
+              <span className="font-mono text-xs font-medium tracking-[0.18em] text-ink-muted sm:text-sm">
+                05/
+              </span>
+              <span>Achievements</span>
+            </h2>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+              Competitions &amp; Awards
+            </span>
+          </div>
 
           <div className="mt-10">
             {achievements.length === 0 ? (
@@ -125,7 +130,7 @@ export function AchievementsAndCertifications({
                 {filteredAchievements.map((item) => (
                   <article
                     key={item.id}
-                    className="flex flex-col justify-between border border-border-subtle bg-surface p-6"
+                    className="flex flex-col justify-between rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated p-6"
                   >
                     <div>
                       <div className="flex items-center justify-between font-mono text-xs text-ink-muted">
@@ -189,12 +194,17 @@ export function AchievementsAndCertifications({
         className="section-inverse scroll-mt-28 bg-surface/95 text-ink py-16 md:py-20"
       >
         <div className={embedded ? "" : "editorial-container"}>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-            06 — Courses, Bootcamps &amp; Training
-          </p>
-          <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">
-            Certifications
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-subtle pb-4">
+            <h2 className="flex items-baseline gap-3 font-serif text-4xl text-ink sm:text-5xl">
+              <span className="font-mono text-xs font-medium tracking-[0.18em] text-ink-muted sm:text-sm">
+                06/
+              </span>
+              <span>Certifications</span>
+            </h2>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+              Courses, Bootcamps &amp; Training
+            </span>
+          </div>
 
           <div className="mt-10">
             {certifications.length === 0 ? (
@@ -214,7 +224,7 @@ export function AchievementsAndCertifications({
                 {filteredCertifications.map((cert) => (
                   <article
                     key={cert.id}
-                    className="flex flex-col justify-between border border-border-subtle bg-surface p-6"
+                    className="flex flex-col justify-between rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated p-6"
                   >
                     <div>
                       {cert.image ? (
@@ -227,7 +237,7 @@ export function AchievementsAndCertifications({
                               caption: `${cert.title} — ${cert.institution} (${cert.year})`,
                             })
                           }
-                          className="group relative mb-5 block aspect-[16/10] w-full cursor-zoom-in overflow-hidden border border-border-subtle bg-surface-secondary"
+                          className="group relative mb-5 block aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-[var(--radius-control)] bg-surface-secondary"
                         >
                           <Image
                             src={cert.image}
