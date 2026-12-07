@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
 
 export interface AboutSectionLink {
@@ -14,6 +14,7 @@ interface AboutAnchorNavProps {
 }
 
 export function AboutAnchorNav({ sections }: AboutAnchorNavProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? "");
   const containerRef = useRef<HTMLDivElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
@@ -112,16 +113,30 @@ export function AboutAnchorNav({ sections }: AboutAnchorNavProps) {
     >
       <motion.div
         ref={containerRef}
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-border-strong/80 bg-surface/85 p-1.5 shadow-lg backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        initial={
+          prefersReducedMotion
+            ? { opacity: 0 }
+            : { opacity: 0, y: 56, scale: 0.86 }
+        }
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={
+          prefersReducedMotion
+            ? { duration: 0.2 }
+            : {
+                type: "spring",
+                stiffness: 320,
+                damping: 24,
+                mass: 0.85,
+                delay: 0.2,
+              }
+        }
+        className="pointer-events-auto inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-border-strong bg-surface/92 p-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.16)] backdrop-blur-xl dark:bg-surface-elevated/92 dark:shadow-[0_14px_32px_rgba(0,0,0,0.5)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {sections.map((section) => {
+        {sections.map((section, idx) => {
           const active = activeId === section.id;
 
           return (
-            <a
+            <motion.a
               key={section.id}
               ref={(el) => {
                 linkRefs.current[section.id] = el;
@@ -129,24 +144,49 @@ export function AboutAnchorNav({ sections }: AboutAnchorNavProps) {
               href={`#${section.id}`}
               onClick={(event) => handleSelectSection(event, section.id)}
               aria-current={active ? "location" : undefined}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: -1.5, transition: { duration: 0.14, delay: 0 } }
+              }
+              whileTap={
+                prefersReducedMotion
+                  ? undefined
+                  : { scale: 0.96, transition: { duration: 0.1, delay: 0 } }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0.15 }
+                  : {
+                      opacity: { duration: 0.25, delay: 0.28 + idx * 0.045 },
+                      y: {
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 26,
+                        delay: 0.28 + idx * 0.045,
+                      },
+                    }
+              }
               className={cn(
                 "relative shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-medium transition-colors",
                 active
                   ? "text-ink-inverse"
-                  : "text-ink-secondary hover:bg-surface-secondary/60 hover:text-ink",
+                  : "text-ink-secondary hover:bg-surface-secondary/70 hover:text-ink",
               )}
             >
               {active ? (
                 <motion.span
                   layoutId="about-island-pill"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   className="absolute inset-0 rounded-full bg-ink"
                   aria-hidden="true"
                 />
               ) : null}
 
               <span className="relative z-10">{section.label}</span>
-            </a>
+            </motion.a>
           );
         })}
       </motion.div>

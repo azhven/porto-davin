@@ -1,6 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Hanken_Grotesk,
+  IBM_Plex_Mono,
+} from "next/font/google";
 import { AmbientBackground } from "@/components/global/AmbientBackground";
 import { Footer } from "@/components/global/Footer";
 import { InitialLoader } from "@/components/global/InitialLoader";
@@ -11,7 +15,7 @@ import { getActiveSocialLinks, getProfileData } from "@/lib/data";
 import { buildBaseMetadata } from "@/lib/metadata";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const hankenGrotesk = Hanken_Grotesk({
   variable: "--font-body-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -23,7 +27,7 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
-const spaceGrotesk = Space_Grotesk({
+const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -57,7 +61,7 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${hankenGrotesk.variable} ${ibmPlexMono.variable} ${bricolageGrotesque.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

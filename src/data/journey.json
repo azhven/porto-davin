@@ -1,4 +1,120 @@
 {
-  "lastUpdated": "2026-12-05",
-  "items": []
+  "lastUpdated": "2026-12-07",
+  "items": [
+    {
+      "id": "journey-osn-geography-2024",
+      "title": "Special Award at Regional OSN Geography",
+      "type": "Competition",
+      "date": "2024",
+      "organization": "SMA Negeri 1 Demak",
+      "summary": "Earned a special award at the regional National Science Olympiad (OSN) in Geography.",
+      "takeaways": [
+        "Trained systematic problem-solving under strict exam time constraints",
+        "Built habits in data interpretation and evidence-based analysis"
+      ],
+      "tags": ["Competition", "Analytical Thinking", "Data Interpretation"]
+    },
+    {
+      "id": "journey-informatics-undip-2025",
+      "title": "Started Informatics Undergraduate Studies",
+      "type": "Academic Milestone",
+      "date": "August 2025",
+      "organization": "Diponegoro University",
+      "summary": "Began pursuing a Bachelor's degree in Informatics at the Faculty of Science and Mathematics (FSM), maintaining performance across core subjects including C programming, Data Structures, Database Systems, Operating Systems, and Embedded Systems.",
+      "takeaways": [
+        "Established a solid technical base in C, Python, SQL, and computational problem-solving",
+        "Applied retrieval and interleaved practice methods to master quantitative subjects"
+      ],
+      "tags": ["Informatics", "C", "Data Structures", "Computer Science"]
+    },
+    {
+      "id": "journey-lkmmpd-2025",
+      "title": "LKMM-PD 2025 (Student Management & Leadership Training)",
+      "type": "Training",
+      "date": "October 2025",
+      "organization": "FSM Diponegoro University",
+      "summary": "Completed certified pre-basic student management and leadership training focused on self-management, critical thinking, and organizational teamwork.",
+      "takeaways": [
+        "Developed structured planning and analytical problem-solving routines",
+        "Practiced effective communication and decision-making in organizational settings"
+      ],
+      "tags": ["Leadership", "Management", "Critical Thinking", "Soft Skills"]
+    },
+    {
+      "id": "journey-bsi-scholarship-2025",
+      "title": "BSI Scholarship Prestasi Unggulan Awardee",
+      "type": "Academic Milestone",
+      "date": "November 2025",
+      "organization": "BSI Scholarship",
+      "summary": "Selected as a recipient of the BSI Scholarship Prestasi Unggulan (2025–2028), participating in structured monthly mentoring, progress evaluations, and personal development programs.",
+      "takeaways": [
+        "Maintained high academic consistency alongside extracurricular commitments",
+        "Gained structured career preparation and peer networking through monthly mentorship"
+      ],
+      "tags": ["Scholarship", "Mentoring", "Academic Excellence", "Leadership"]
+    },
+    {
+      "id": "journey-points-2025",
+      "title": "Finalist at POINTS 2025 Infographic Competition",
+      "type": "Competition",
+      "date": "November 2025",
+      "organization": "POINTS 2025",
+      "summary": "Led a 6-member team as Team Leader to reach the finals of the POINTS 2025 Infographic Competition, delivering a conceptual proposal and visual design on Learning Management Systems (LMS) in digital education.",
+      "takeaways": [
+        "Coordinated a 6-person workflow across research, proposal writing, and visual design",
+        "Synthesized educational technology research into clear, structured visual storytelling"
+      ],
+      "tags": ["Team Leadership", "Infographic", "LMS", "EdTech", "Competition"]
+    },
+    {
+      "id": "journey-bem-riskel-cms-2026",
+      "title": "Research & Science Staff and CMS Project Leader",
+      "type": "Academic Milestone",
+      "date": "February – November 2026",
+      "organization": "BEM FSM UNDIP",
+      "summary": "Served in the Research and Scientific Division (Riskel) and chaired two batches of the Catalyst Mentoring Session (CMS), guiding 6 scientific writing teams with 3 advancing to finals and all completing their projects. Also built an automated Google Sheets tabulation and matchmaking system for a faculty British Parliamentary debate competition.",
+      "takeaways": [
+        "Managed end-to-end mentoring programs, mentor-mentee pairing, and project completion tracking"
+      ],
+      "tags": ["Project Leadership", "Organization"]
+    },
+    {
+      "id": "journey-sql-data-analytics-2026",
+      "title": "Relational Databases, SQL & Data Analytics Foundations",
+      "type": "Training",
+      "date": "September 2026",
+      "organization": "Udemy",
+      "summary": "Completed focused technical coursework in Relational Databases, SQL, and Certified Data Analyst Foundations to reinforce practical database design and analytical workflows.",
+      "takeaways": [
+        "Strengthened relational schema modeling and complex SQL querying skills",
+        "Connected theoretical database coursework with real-world data analysis workflows"
+      ],
+      "tags": ["SQL", "Relational Databases", "Data Analytics", "Data Modeling"]
+    },
+    {
+      "id": "journey-asprak-dasar-sistem-2026",
+      "title": "Laboratory Teaching Assistant for Basic Systems (Dasar Sistem)",
+      "type": "Academic Milestone",
+      "date": "September 2026",
+      "organization": "Department of Informatics, Diponegoro University",
+      "summary": "Selected as a laboratory teaching assistant (Asisten Praktikum) for the Dasar Sistem course, mentoring 22 students across Lab B and Lab AP through hands-on practical sessions and assignments.",
+      "takeaways": [
+        "Deepened mastery of core computer systems fundamentals by teaching and reviewing lab work",
+        "Honed clear technical communication and real-time troubleshooting under lab constraints"
+      ],
+      "tags": ["Teaching Assistant", "Basic Systems", "Mentoring", "Academic"]
+    },
+    {
+      "id": "journey-nadia-iot-2026",
+      "title": "First IoT Digital Twin Prototype (NADIA)",
+      "type": "Exploration",
+      "date": "December 2026",
+      "summary": "Engineered NADIA (NADIA-SIM-01), an ESP32-S3 Digital Twin IoT simulation built using VS Code, PlatformIO, and Wokwi with NTP time synchronization and live MQTT telemetry via broker.emqx.io.",
+      "takeaways": [
+        "Integrated embedded C++ firmware with real-time MQTT telemetry and NTP synchronization",
+        "Validated hardware-to-cloud IoT architecture virtually using digital twin simulation before physical deployment"
+      ],
+      "tags": ["IoT", "ESP32-S3", "Digital Twin", "MQTT", "PlatformIO", "Wokwi"]
+    }
+  ]
 }

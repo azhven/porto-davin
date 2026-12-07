@@ -36,14 +36,14 @@
     {
       "id": "currently-exploring",
       "label": "Currently Exploring",
-      "enabled": false,
+      "enabled": true,
       "order": 6,
       "maxItems": 2
     },
     {
       "id": "learning-journey",
       "label": "Learning Journey",
-      "enabled": false,
+      "enabled": true,
       "order": 7,
       "maxItems": 4
     },

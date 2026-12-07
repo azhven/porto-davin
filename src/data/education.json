@@ -26,6 +26,24 @@
         "Theory of Computation and Automata"
       ],
       "activities": []
+    },
+    {
+      "id": "edu-sman1-demak",
+      "institution": "SMA Negeri 1 Demak",
+      "degree": "High School Diploma",
+      "fieldOfStudy": "Mathematics & Natural Sciences (Physics, Advanced Mathematics, Biology, Informatics)",
+      "period": "2022 – 2025",
+      "location": "Demak, Indonesia",
+      "highlights": [
+        "Special Award (Penghargaan Khusus) at the Regency/City Level National Science Olympiad (OSN) in Geography (2024)."
+      ],
+      "relevantCourses": [
+        "Physics",
+        "Advanced Mathematics",
+        "Biology",
+        "Informatics"
+      ],
+      "activities": []
     }
   ]
 }

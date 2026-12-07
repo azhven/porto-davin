@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
@@ -22,10 +22,18 @@ export function ThemeToggle() {
       : "Switch to dark mode"
     : "Toggle color theme";
 
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    toggleTheme({
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
+  };
+
   return (
     <motion.button
       type="button"
-      onClick={toggleTheme}
+      onClick={handleClick}
       whileTap={{ scale: 0.92 }}
       aria-label={label}
       title={label}

@@ -1,5 +1,27 @@
 {
-  "lastUpdated": "2026-12-05",
-  "topics": [],
-  "additionalTags": []
+  "lastUpdated": "2026-12-07",
+  "topics": [
+    {
+      "id": "exploring-iot",
+      "title": "Internet of Things (IoT)",
+      "description": "Exploring microcontroller programming (ESP32), sensor integration, real-time MQTT communication, and embedded systems workflows using C/C++ and PlatformIO.",
+      "status": "Active Focus",
+      "isPrimary": true
+    },
+    {
+      "id": "exploring-applied-ai-ml",
+      "title": "Applied AI & Machine Learning",
+      "description": "Deepening fundamentals in data science, feature engineering, and practical Python-based machine learning models for data-driven analysis and real-world applications.",
+      "status": "In Progress",
+      "isPrimary": false
+    }
+  ],
+  "additionalTags": [
+    "ESP32",
+    "MQTT",
+    "Embedded C++",
+    "Python ML",
+    "Data Science",
+    "Sensors"
+  ]
 }

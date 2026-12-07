@@ -10,7 +10,7 @@
   /* Core monochrome ink */
   --ink-primary: #0a0a0a;
   --ink-secondary: #404040;
-  --ink-muted: #737373;
+  --ink-muted: #595959;
   --ink-inverse: #fafafa;
 
   /* Borders & dividers */
@@ -41,7 +41,7 @@ html.dark {
 
   --ink-primary: #fafafa;
   --ink-secondary: #d4d4d4;
-  --ink-muted: #8a8a8a;
+  --ink-muted: #9a9a9a;
   --ink-inverse: #0a0a0a;
 
   --border-subtle: #303030;

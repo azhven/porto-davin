@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "../styles/tokens.css";
 
 @theme inline {
@@ -47,6 +48,79 @@
     outline: 2px solid var(--border-focus);
     outline-offset: 2px;
   }
+}
+
+/* Circular theme reveal View Transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.theme-transitioning body {
+  transition: none !important;
+}
+
+@keyframes page-blur-in {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-blur-in {
+  animation: page-blur-in 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-cw {
+  animation: orbit-cw 28s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbit-ccw 28s linear infinite;
+}
+
+.animate-orbit-inner-ccw {
+  animation: orbit-ccw 20s linear infinite;
+}
+
+.orbit-paused,
+.orbit-paused .animate-orbit-cw,
+.orbit-paused .animate-orbit-ccw,
+.orbit-paused .animate-orbit-inner-ccw {
+  animation-play-state: paused !important;
 }
 
 /* Editorial structural helpers */

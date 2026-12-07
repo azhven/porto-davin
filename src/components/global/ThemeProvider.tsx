@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { MotionConfig } from "framer-motion";
-import { ThemeContext } from "@/hooks/useTheme";
+import { ThemeContext, type ThemeToggleOrigin } from "@/hooks/useTheme";
 import type { ThemeMode } from "@/types/portfolio";
 
 const STORAGE_KEY = "davin-theme";
@@ -71,10 +72,79 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    const next: "light" | "dark" = resolvedTheme === "dark" ? "light" : "dark";
-    setTheme(next);
-  }, [resolvedTheme, setTheme]);
+  const applyThemeImmediate = useCallback((next: "light" | "dark") => {
+    const root = document.documentElement;
+    root.classList.remove("light", "dark");
+    root.classList.add(next);
+    root.style.colorScheme = next;
+    window.localStorage.setItem(STORAGE_KEY, next);
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+  }, []);
+
+  const toggleTheme = useCallback(
+    (origin?: ThemeToggleOrigin) => {
+      const next: "light" | "dark" = resolvedTheme === "dark" ? "light" : "dark";
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const docWithTransition = document as Document & {
+        startViewTransition?: (callback: () => void) => {
+          ready: Promise<void>;
+          finished: Promise<void>;
+        };
+      };
+
+      if (
+        !origin ||
+        prefersReducedMotion ||
+        typeof docWithTransition.startViewTransition !== "function"
+      ) {
+        setTheme(next);
+        return;
+      }
+
+      const { x, y } = origin;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      );
+
+      const root = document.documentElement;
+      root.classList.add("theme-transitioning");
+
+      const transition = docWithTransition.startViewTransition(() => {
+        flushSync(() => {
+          applyThemeImmediate(next);
+        });
+      });
+
+      transition.ready
+        .then(() => {
+          root.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 540,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            },
+          );
+        })
+        .catch(() => {
+          // Ignore aborted transitions when rapidly toggling
+        });
+
+      transition.finished.finally(() => {
+        root.classList.remove("theme-transitioning");
+      });
+    },
+    [resolvedTheme, setTheme, applyThemeImmediate],
+  );
 
   const value = useMemo(
     () => ({

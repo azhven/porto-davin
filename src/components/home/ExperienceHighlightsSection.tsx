@@ -153,12 +153,12 @@ export function ExperienceHighlightsSection({
                       <h3 className="mt-5 font-serif text-2xl font-semibold leading-[1.35] text-ink sm:text-3xl sm:leading-[1.32]">
                         {selected.role}
                       </h3>
-                      <p className="mt-1.5 text-sm font-medium text-ink-secondary">
+                      <p className="mt-1.5 max-w-[60ch] text-sm font-medium leading-relaxed text-ink-secondary">
                         {selected.organization} — {selected.title}
                       </p>
 
                       {selected.description ? (
-                        <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
+                        <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-ink-secondary">
                           {selected.description}
                         </p>
                       ) : null}
@@ -168,7 +168,7 @@ export function ExperienceHighlightsSection({
                           <p className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
                             Key Contributions
                           </p>
-                          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-secondary">
+                          <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-secondary">
                             {selected.highlights.map((bullet) => (
                               <li key={bullet}>{bullet}</li>
                             ))}

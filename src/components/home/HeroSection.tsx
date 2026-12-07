@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Download, ExternalLink } from "lucide-react";
 import { EditorialActionButton } from "@/components/global/EditorialActionButton";
-import { PortraitPlaceholder } from "@/components/global/PortraitPlaceholder";
+import { InteractiveHeroPortrait } from "@/components/home/InteractiveHeroPortrait";
 import type { ProfileData } from "@/types/portfolio";
 
 interface HeroSectionProps {
@@ -28,7 +28,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
             </span>
           </h1>
 
-          <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+          <p className="mt-4 font-mono text-xs tracking-[0.06em] text-ink-secondary sm:text-sm">
             {profile.positioning}
           </p>
 
@@ -85,14 +85,14 @@ export function HeroSection({ profile }: HeroSectionProps) {
           </div>
         </motion.div>
 
-        {/* Asymmetric Editorial Portrait */}
+        {/* Interactive Orbital Portrait Stage */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
+          className="mx-auto w-full lg:col-span-5"
         >
-          <PortraitPlaceholder
+          <InteractiveHeroPortrait
             src={profile.profileImage}
             name={profile.fullName.trim() || profile.nickname}
             wordmark={profile.wordmark}

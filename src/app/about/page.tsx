@@ -27,7 +27,7 @@ const ABOUT_SECTIONS = [
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "achievements", label: "Achievements" },
-  { id: "certifications", label: "Certifications" },
+  // { id: "certifications", label: "Certifications" },
 ];
 
 export default function AboutPage() {
@@ -248,6 +248,7 @@ export default function AboutPage() {
       <AchievementsAndCertifications
         achievements={achievements.items}
         certifications={certifications.items}
+        showCertifications={false}
       />
     </>
   );

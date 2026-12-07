@@ -15,12 +15,14 @@ interface AchievementsAndCertificationsProps {
   achievements: AchievementItem[];
   certifications: CertificationItem[];
   embedded?: boolean;
+  showCertifications?: boolean;
 }
 
 export function AchievementsAndCertifications({
   achievements,
   certifications,
   embedded = false,
+  showCertifications = true,
 }: AchievementsAndCertificationsProps) {
   const [selectedYear, setSelectedYear] = useState<string>("All");
   const [lightboxItems, setLightboxItems] = useState<LightboxImageItem[]>([]);
@@ -29,9 +31,11 @@ export function AchievementsAndCertifications({
   const years = useMemo(() => {
     const set = new Set<string>();
     achievements.forEach((item) => item.year && set.add(item.year));
-    certifications.forEach((cert) => cert.year && set.add(cert.year));
+    if (showCertifications) {
+      certifications.forEach((cert) => cert.year && set.add(cert.year));
+    }
     return Array.from(set).sort((a, b) => b.localeCompare(a));
-  }, [achievements, certifications]);
+  }, [achievements, certifications, showCertifications]);
 
   const filteredAchievements = useMemo(() => {
     if (selectedYear === "All") return achievements;
@@ -188,11 +192,12 @@ export function AchievementsAndCertifications({
         </div>
       </section>
 
-      {/* 06. Certifications */}
-      <section
-        id="certifications"
-        className="section-inverse scroll-mt-28 bg-surface/95 text-ink py-16 md:py-20"
-      >
+      {/* 06. Certifications (hidden temporarily when showCertifications is false) */}
+      {showCertifications ? (
+        <section
+          id="certifications"
+          className="section-inverse scroll-mt-28 bg-surface/95 text-ink py-16 md:py-20"
+        >
         <div className={embedded ? "" : "editorial-container"}>
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-subtle pb-4">
             <h2 className="flex items-baseline gap-3 font-serif text-4xl text-ink sm:text-5xl">
@@ -277,7 +282,8 @@ export function AchievementsAndCertifications({
             )}
           </div>
         </div>
-      </section>
+        </section>
+      ) : null}
 
       <ImageLightboxModal
         items={lightboxItems}

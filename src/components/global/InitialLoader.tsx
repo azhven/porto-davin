@@ -82,6 +82,7 @@ export function InitialLoader({
   useEffect(() => {
     if (!visible) {
       document.body.style.overflow = "";
+      window.dispatchEvent(new Event("davin-loader-done"));
     }
   }, [visible]);
 
