@@ -25,7 +25,7 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
     restDelta: 0.001,
   });
 
-  // Smart top header: stays visible near top, tucks away on scroll down, reappears on scroll up
+  // Smart top header: stays visible near top, hides cleanly on scroll down, reappears on scroll up
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
@@ -54,73 +54,78 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
         aria-hidden="true"
       />
 
+      {/* Top Header: Single clean row on Mobile (DEP + CV/Theme) & 3-part row on Desktop */}
       <motion.header
         initial={false}
         animate={{ y: navVisible ? 0 : "-220%", opacity: navVisible ? 1 : 0 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-6 lg:px-8"
       >
-        <div className="mx-auto flex max-w-[1360px] flex-col items-center gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center">
-          {/* Top Row on Mobile / Left & Right Wings on Desktop */}
-          <div className="flex w-full items-center justify-between lg:contents">
-            {/* Left Wing: Brand Wordmark Pill */}
-            <div className="pointer-events-auto lg:justify-self-start">
-              <Link
-                href="/"
-                className="group inline-flex h-10 items-center gap-2 rounded-2xl border border-border-strong/75 bg-surface/85 px-3.5 shadow-sm backdrop-blur-md transition-colors hover:border-ink focus-visible:outline-offset-4 sm:h-12 sm:gap-2.5 sm:px-4"
-                aria-label={`${nickname} — Home`}
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+          {/* Left Wing: Brand Wordmark Pill */}
+          <div className="pointer-events-auto lg:justify-self-start">
+            <Link
+              href="/"
+              className="group inline-flex h-11 items-center gap-2 rounded-2xl border border-border-strong/75 bg-surface/85 px-3.5 shadow-sm backdrop-blur-md transition-colors hover:border-ink focus-visible:outline-offset-4 lg:h-12 lg:gap-2.5 lg:px-4"
+              aria-label={`${nickname} — Home`}
+            >
+              <motion.span
+                whileHover={{ rotate: -8, scale: 1.08 }}
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                className="inline-flex"
               >
-                <motion.span
-                  whileHover={{ rotate: -8, scale: 1.08 }}
-                  whileTap={{ scale: 0.94 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                  className="inline-flex"
-                >
-                  <DepLogo className="h-5 w-5 text-ink sm:h-6 sm:w-6" />
-                </motion.span>
-                <span className="font-serif text-base font-bold tracking-tight text-ink transition-opacity group-hover:opacity-75 sm:text-lg">
-                  {wordmark}
-                </span>
-              </Link>
-            </div>
-
-            {/* Right Wing: CV & Theme Toggle Pill */}
-            <div className="pointer-events-auto flex items-center gap-2 rounded-2xl border border-border-strong/75 bg-surface/85 p-1.5 shadow-sm backdrop-blur-md lg:order-3 lg:justify-self-end">
-              <div className="inline-flex h-9 items-center overflow-hidden rounded-xl border border-border-subtle bg-surface-elevated">
-                <a
-                  href={cvPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="Preview CV in new tab"
-                  className="inline-flex h-full items-center gap-1.5 px-3 text-xs font-medium text-ink transition-colors hover:bg-surface-secondary"
-                >
-                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>CV</span>
-                </a>
-                <a
-                  href={cvPath}
-                  download="Davin-CV.pdf"
-                  aria-label="Download CV PDF"
-                  title="Download CV PDF"
-                  className="group inline-flex h-full items-center border-l border-border-subtle px-2.5 text-ink-secondary transition-colors hover:bg-ink hover:text-ink-inverse"
-                >
-                  <Download
-                    className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-
-              <ThemeToggle />
-            </div>
+                <DepLogo className="h-5 w-5 text-ink sm:h-6 sm:w-6" />
+              </motion.span>
+              <span className="font-serif text-base font-bold tracking-tight text-ink transition-opacity group-hover:opacity-75 sm:text-lg">
+                {wordmark}
+              </span>
+            </Link>
           </div>
 
-          {/* Center Gliding-Notch Glass Top Dock */}
-          <div className="pointer-events-auto flex w-full justify-center lg:order-2 lg:w-[480px]">
-            <TopNotchedDock />
+          {/* Center Gliding-Notch Dock on Desktop ONLY */}
+          <div className="pointer-events-auto hidden justify-center lg:flex lg:w-[480px]">
+            <TopNotchedDock notchEdge="bottom" />
+          </div>
+
+          {/* Right Wing: CV & Theme Toggle Pill */}
+          <div className="pointer-events-auto flex items-center gap-2 rounded-2xl border border-border-strong/75 bg-surface/85 p-1 shadow-sm backdrop-blur-md lg:justify-self-end lg:p-1.5">
+            <div className="inline-flex h-9 items-center overflow-hidden rounded-xl border border-border-subtle bg-surface-elevated">
+              <a
+                href={cvPath}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Preview CV in new tab"
+                className="inline-flex h-full items-center gap-1.5 px-3 text-xs font-medium text-ink transition-colors hover:bg-surface-secondary"
+              >
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>CV</span>
+              </a>
+              <a
+                href={cvPath}
+                download="Davin-CV.pdf"
+                aria-label="Download CV PDF"
+                title="Download CV PDF"
+                className="group inline-flex h-full items-center border-l border-border-subtle px-2.5 text-ink-secondary transition-colors hover:bg-ink hover:text-ink-inverse"
+              >
+                <Download
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+
+            <ThemeToggle />
           </div>
         </div>
       </motion.header>
+
+      {/* Mobile / Tablet Bottom Gliding-Notch Dock (Ergonomic thumb reach, top-facing concave notch) */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-3 z-50 flex justify-center px-3 pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <div className="pointer-events-auto w-full max-w-[420px]">
+          <TopNotchedDock notchEdge="top" />
+        </div>
+      </div>
     </>
   );
 }

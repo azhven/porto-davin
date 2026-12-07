@@ -19,7 +19,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7"
+          className="min-w-0 lg:col-span-7"
         >
           <h1 className="font-serif text-5xl font-bold leading-[0.94] tracking-tight text-ink sm:text-7xl md:text-8xl lg:text-[7rem]">
             {profile.nickname}

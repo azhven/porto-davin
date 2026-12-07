@@ -106,10 +106,10 @@ export function AboutAnchorNav({ sections }: AboutAnchorNavProps) {
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  return (
+  const desktopNav = (
     <nav
       aria-label="About page sections"
-      className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 pb-[env(safe-area-inset-bottom)]"
+      className="pointer-events-none fixed inset-x-0 bottom-5 z-30 hidden justify-center px-4 pb-[env(safe-area-inset-bottom)] lg:flex"
     >
       <motion.div
         ref={containerRef}
@@ -191,5 +191,46 @@ export function AboutAnchorNav({ sections }: AboutAnchorNavProps) {
         })}
       </motion.div>
     </nav>
+  );
+
+  return (
+    <>
+      {/* Mobile / Tablet: Sticky Top Section Strip (stays cleanly at top so it never collides with bottom nav dock) */}
+      <nav
+        aria-label="About page sections"
+        className="sticky top-0 z-30 border-b border-border-subtle bg-surface/92 backdrop-blur-xl dark:bg-surface-elevated/92 lg:hidden"
+      >
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="editorial-container flex items-center gap-1.5 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {sections.map((section) => {
+            const active = activeId === section.id;
+
+            return (
+              <a
+                key={`mobile-${section.id}`}
+                href={`#${section.id}`}
+                onClick={(event) => handleSelectSection(event, section.id)}
+                aria-current={active ? "location" : undefined}
+                className={cn(
+                  "relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium transition-colors",
+                  active
+                    ? "bg-ink text-ink-inverse"
+                    : "bg-surface-secondary/70 text-ink-secondary hover:text-ink",
+                )}
+              >
+                {section.label}
+              </a>
+            );
+          })}
+        </motion.div>
+      </nav>
+
+      {/* Desktop: Floating Dynamic Island Pill at Bottom */}
+      {desktopNav}
+    </>
   );
 }

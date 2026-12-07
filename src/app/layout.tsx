@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Bricolage_Grotesque,
   Hanken_Grotesk,
@@ -34,6 +34,11 @@ const bricolageGrotesque = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = buildBaseMetadata();
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 const THEME_INIT_SCRIPT = `
 (function() {
@@ -75,7 +80,7 @@ export default function RootLayout({
           />
           <AmbientBackground />
           <div className="grain-overlay" aria-hidden="true" />
-          <div className="relative z-10 flex min-h-screen flex-col">
+          <div className="relative z-10 flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
             <Suspense fallback={<div className="h-[var(--nav-height)]" />}>
               <Navbar
                 wordmark={profile.wordmark}
@@ -83,7 +88,7 @@ export default function RootLayout({
                 cvPath={profile.cvPath}
               />
             </Suspense>
-            <main className="flex flex-1 flex-col pt-[132px] sm:pt-[142px] lg:pt-[var(--nav-height)]">
+            <main className="flex w-full min-w-0 flex-1 flex-col pt-[var(--nav-height)]">
               <Suspense
                 fallback={<div className="flex flex-1 flex-col">{children}</div>}
               >

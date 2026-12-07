@@ -21,6 +21,11 @@ const DOCK_ITEMS = [
   { label: "Contact", href: "/contact", icon: Mail },
 ] as const;
 
+interface TopNotchedDockProps {
+  /** "bottom" = dock at top of viewport (notch dips up from bottom edge); "top" = dock at bottom of viewport (notch dips down from top edge) */
+  notchEdge?: "bottom" | "top";
+}
+
 interface DockMetrics {
   w: number;
   h: number;
@@ -28,35 +33,59 @@ interface DockMetrics {
   padX: number;
   notchHalf: number;
   notchCtrl: number;
-  apexY: number;
+  notchDepth: number;
 }
 
 function getMetrics(width: number): DockMetrics {
   const isCompact = width < 420;
   return {
     w: width,
-    h: isCompact ? 54 : 60,
-    r: isCompact ? 22 : 26,
+    h: isCompact ? 56 : 60,
+    r: isCompact ? 24 : 26,
     padX: isCompact ? 10 : 20,
-    notchHalf: isCompact ? 26 : 32,
-    notchCtrl: isCompact ? 16 : 20,
-    apexY: isCompact ? 27 : 30,
+    notchHalf: isCompact ? 27 : 32,
+    notchCtrl: isCompact ? 17 : 20,
+    notchDepth: isCompact ? 29 : 30,
   };
 }
 
-function buildBottomNotchPath(cx: number, m: DockMetrics, inset = 0): string {
+function buildNotchPath(
+  cx: number,
+  m: DockMetrics,
+  edge: "bottom" | "top",
+  inset = 0,
+): string {
   const left = inset;
   const right = m.w - inset;
   const top = inset;
   const bottom = m.h - inset;
   const r = Math.max(4, m.r - inset);
-  const apexY = m.apexY - inset * 0.5;
 
   const nl = Math.max(left + r, cx - m.notchHalf);
   const nr = Math.min(right - r, cx + m.notchHalf);
   const clampedCx = Math.min(Math.max(cx, nl + 4), nr - 4);
   const ctrl = Math.min(m.notchCtrl, (nr - nl) * 0.34);
 
+  if (edge === "top") {
+    const apexY = top + m.notchDepth - inset * 0.5;
+    return [
+      `M ${left + r} ${top}`,
+      `L ${nl} ${top}`,
+      `C ${clampedCx - ctrl} ${top}, ${clampedCx - ctrl} ${apexY}, ${clampedCx} ${apexY}`,
+      `C ${clampedCx + ctrl} ${apexY}, ${clampedCx + ctrl} ${top}, ${nr} ${top}`,
+      `L ${right - r} ${top}`,
+      `A ${r} ${r} 0 0 1 ${right} ${top + r}`,
+      `L ${right} ${bottom - r}`,
+      `A ${r} ${r} 0 0 1 ${right - r} ${bottom}`,
+      `L ${left + r} ${bottom}`,
+      `A ${r} ${r} 0 0 1 ${left} ${bottom - r}`,
+      `L ${left} ${top + r}`,
+      `A ${r} ${r} 0 0 1 ${left + r} ${top}`,
+      "Z",
+    ].join(" ");
+  }
+
+  const apexY = bottom - m.notchDepth + inset * 0.5;
   return [
     `M ${left + r} ${top}`,
     `L ${right - r} ${top}`,
@@ -74,7 +103,11 @@ function buildBottomNotchPath(cx: number, m: DockMetrics, inset = 0): string {
   ].join(" ");
 }
 
-function buildNormalizedClipPath(cx: number, m: DockMetrics): string {
+function buildNormalizedClipPath(
+  cx: number,
+  m: DockMetrics,
+  edge: "bottom" | "top",
+): string {
   const rx = m.r / m.w;
   const ry = m.r / m.h;
   const kx = rx * 0.5523;
@@ -89,8 +122,27 @@ function buildNormalizedClipPath(cx: number, m: DockMetrics): string {
   const nl = nlPx / m.w;
   const nr = nrPx / m.w;
   const nCtrl = ctrlPx / m.w;
-  const apexY = m.apexY / m.h;
 
+  if (edge === "top") {
+    const apexY = m.notchDepth / m.h;
+    return [
+      `M ${rx.toFixed(4)} 0`,
+      `L ${nl.toFixed(4)} 0`,
+      `C ${(nCx - nCtrl).toFixed(4)} 0, ${(nCx - nCtrl).toFixed(4)} ${apexY.toFixed(4)}, ${nCx.toFixed(4)} ${apexY.toFixed(4)}`,
+      `C ${(nCx + nCtrl).toFixed(4)} ${apexY.toFixed(4)}, ${(nCx + nCtrl).toFixed(4)} 0, ${nr.toFixed(4)} 0`,
+      `L ${(1 - rx).toFixed(4)} 0`,
+      `C ${(1 - rx + kx).toFixed(4)} 0, 1 ${(ry - ky).toFixed(4)}, 1 ${ry.toFixed(4)}`,
+      `L 1 ${(1 - ry).toFixed(4)}`,
+      `C 1 ${(1 - ry + ky).toFixed(4)}, ${(1 - rx + kx).toFixed(4)} 1, ${(1 - rx).toFixed(4)} 1`,
+      `L ${rx.toFixed(4)} 1`,
+      `C ${(rx - kx).toFixed(4)} 1, 0 ${(1 - ry + ky).toFixed(4)}, 0 ${(1 - ry).toFixed(4)}`,
+      `L 0 ${ry.toFixed(4)}`,
+      `C 0 ${(ry - ky).toFixed(4)}, ${(rx - kx).toFixed(4)} 0, ${rx.toFixed(4)} 0`,
+      "Z",
+    ].join(" ");
+  }
+
+  const apexY = (m.h - m.notchDepth) / m.h;
   return [
     `M ${rx.toFixed(4)} 0`,
     `L ${(1 - rx).toFixed(4)} 0`,
@@ -108,14 +160,17 @@ function buildNormalizedClipPath(cx: number, m: DockMetrics): string {
   ].join(" ");
 }
 
-export function TopNotchedDock() {
+export function TopNotchedDock({ notchEdge = "bottom" }: TopNotchedDockProps) {
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
   const navRef = useRef<HTMLElement | null>(null);
-  const [dockWidth, setDockWidth] = useState(480);
+  const [dockWidth, setDockWidth] = useState(notchEdge === "top" ? 360 : 480);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  // Track real pixel width so the circular notch never squishes on narrow mobile viewports
+  const clipId = `notched-dock-clip-${notchEdge}`;
+  const rimGradId = `notched-dock-rim-${notchEdge}`;
+  const hoverLayoutId = `notched-dock-hover-${notchEdge}`;
+
   useEffect(() => {
     const el = navRef.current;
     if (!el) return;
@@ -133,6 +188,7 @@ export function TopNotchedDock() {
 
   const metrics = getMetrics(dockWidth);
   const isCompact = dockWidth < 420;
+  const isTopNotch = notchEdge === "top";
   const innerW = metrics.w - metrics.padX * 2;
   const slotW = innerW / DOCK_ITEMS.length;
 
@@ -158,10 +214,10 @@ export function TopNotchedDock() {
   }, [targetCx, rawCx]);
 
   const strokePath = useTransform(smoothCx, (cx) =>
-    buildBottomNotchPath(cx, metrics, 0.75),
+    buildNotchPath(cx, metrics, notchEdge, 0.75),
   );
   const clipPathD = useTransform(smoothCx, (cx) =>
-    buildNormalizedClipPath(cx, metrics),
+    buildNormalizedClipPath(cx, metrics, notchEdge),
   );
   const orbLeftPx = useTransform(smoothCx, (cx) => `${cx}px`);
 
@@ -173,12 +229,12 @@ export function TopNotchedDock() {
       aria-label="Primary navigation"
       onMouseLeave={() => setHoveredIdx(null)}
       style={{ height: `${metrics.h}px` }}
-      className="relative w-full max-w-[480px] select-none drop-shadow-[0_10px_24px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
+      className="relative w-full max-w-[480px] select-none drop-shadow-[0_10px_24px_rgba(0,0,0,0.14)] dark:drop-shadow-[0_12px_28px_rgba(0,0,0,0.5)]"
     >
       {/* Dynamic SVG clipPath synced to the gliding notch spring */}
       <svg className="pointer-events-none absolute h-0 w-0" aria-hidden="true">
         <defs>
-          <clipPath id="top-notched-dock-clip" clipPathUnits="objectBoundingBox">
+          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
             <motion.path d={clipPathD} />
           </clipPath>
         </defs>
@@ -186,7 +242,7 @@ export function TopNotchedDock() {
 
       {/* Theme-Aware Frosted Monochrome Glass Shell */}
       <div
-        style={{ clipPath: "url(#top-notched-dock-clip)" }}
+        style={{ clipPath: `url(#${clipId})` }}
         className="absolute inset-0 bg-surface/92 backdrop-blur-xl dark:bg-surface-elevated/92"
       >
         <div
@@ -202,22 +258,24 @@ export function TopNotchedDock() {
         aria-hidden="true"
       >
         <defs>
-          <linearGradient
-            id="top-dock-rim-grad"
-            x1="0%"
-            y1="0%"
-            x2="0%"
-            y2="100%"
-          >
-            <stop offset="0%" stopColor="currentColor" stopOpacity="0.26" />
+          <linearGradient id={rimGradId} x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop
+              offset="0%"
+              stopColor="currentColor"
+              stopOpacity={isTopNotch ? "0.4" : "0.26"}
+            />
             <stop offset="50%" stopColor="currentColor" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="currentColor" stopOpacity="0.38" />
+            <stop
+              offset="100%"
+              stopColor="currentColor"
+              stopOpacity={isTopNotch ? "0.26" : "0.38"}
+            />
           </linearGradient>
         </defs>
         <motion.path
           d={strokePath}
           fill="none"
-          stroke="url(#top-dock-rim-grad)"
+          stroke={`url(#${rimGradId})`}
           strokeWidth="1.35"
           className="text-ink"
         />
@@ -246,7 +304,7 @@ export function TopNotchedDock() {
               {/* Soft Hover Pill Aura on Inactive Items */}
               {!isActive && isHovered ? (
                 <motion.span
-                  layoutId="top-dock-hover-aura"
+                  layoutId={hoverLayoutId}
                   transition={{ type: "spring", stiffness: 420, damping: 30 }}
                   className="pointer-events-none absolute inset-x-1 inset-y-1.5 rounded-2xl bg-surface-secondary"
                   aria-hidden="true"
@@ -256,14 +314,18 @@ export function TopNotchedDock() {
               {isActive ? (
                 <motion.span
                   key={`active-label-${item.href}`}
-                  initial={{ opacity: 0, y: 4 }}
+                  initial={{ opacity: 0, y: isTopNotch ? -4 : 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.2 }}
                   className={cn(
                     "relative z-10 font-mono font-bold uppercase text-ink",
-                    isCompact
-                      ? "-mt-5 text-[9px] tracking-[0.08em]"
-                      : "-mt-6 text-[10px] tracking-[0.14em]",
+                    isTopNotch
+                      ? isCompact
+                        ? "mt-6 text-[9px] tracking-[0.08em]"
+                        : "mt-6 text-[10px] tracking-[0.14em]"
+                      : isCompact
+                        ? "-mt-5 text-[9px] tracking-[0.08em]"
+                        : "-mt-6 text-[10px] tracking-[0.14em]",
                   )}
                 >
                   {item.label}
@@ -309,12 +371,18 @@ export function TopNotchedDock() {
         })}
       </div>
 
-      {/* Gliding Circular Active Orb Seated Inside the Moving Bottom Notch */}
+      {/* Gliding Circular Active Orb Seated Inside the Moving Concave Notch */}
       <motion.div
         style={{ left: orbLeftPx }}
         className={cn(
           "pointer-events-none absolute z-20 -translate-x-1/2",
-          isCompact ? "-bottom-[14px]" : "-bottom-[17px]",
+          isTopNotch
+            ? isCompact
+              ? "-top-[14px]"
+              : "-top-[17px]"
+            : isCompact
+              ? "-bottom-[14px]"
+              : "-bottom-[17px]",
         )}
       >
         <motion.div
@@ -324,7 +392,7 @@ export function TopNotchedDock() {
           transition={{ type: "spring", stiffness: 420, damping: 22 }}
           className={cn(
             "relative flex items-center justify-center rounded-full border border-ink bg-ink text-ink-inverse shadow-[0_8px_20px_rgba(0,0,0,0.28)]",
-            isCompact ? "h-[34px] w-[34px]" : "h-[40px] w-[40px]",
+            isCompact ? "h-[36px] w-[36px]" : "h-[40px] w-[40px]",
           )}
         >
           <span
@@ -332,7 +400,7 @@ export function TopNotchedDock() {
             aria-hidden="true"
           />
           <ActiveIcon
-            className={isCompact ? "h-[15px] w-[15px]" : "h-[18px] w-[18px]"}
+            className={isCompact ? "h-[16px] w-[16px]" : "h-[18px] w-[18px]"}
             aria-hidden="true"
           />
         </motion.div>

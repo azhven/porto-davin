@@ -49,7 +49,7 @@ export function SkillsShowcase({
   const rowB = allSkills.slice(midpoint);
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       {/* Category Tabs */}
       <div
         className="flex flex-wrap items-center gap-2"
@@ -116,7 +116,7 @@ export function SkillsShowcase({
 
       {/* Home (Option B): Dual-Row Moving Tech Logo Marquee */}
       {showMarquee && allSkills.length > 0 ? (
-        <div className="space-y-3 overflow-hidden border-y border-border-subtle py-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        <div className="w-full max-w-full space-y-3 overflow-hidden border-y border-border-subtle py-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           <div className="group flex w-max">
             <div className="animate-marquee-left flex shrink-0 items-center gap-3 pr-3 group-hover:[animation-play-state:paused]">
               {[...rowA, ...rowA].map((skill, idx) => {

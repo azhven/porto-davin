@@ -24,7 +24,7 @@ export function Footer({ profile, socialLinks }: FooterProps) {
 
   return (
     <footer className="border-t border-border-subtle bg-surface">
-      <div className="editorial-container py-16 md:py-20">
+      <div className="editorial-container pb-28 pt-16 md:pt-20 lg:pb-20">
         <div className="grid gap-12 md:grid-cols-12">
           {/* Editorial Headline */}
           <div className="md:col-span-6">

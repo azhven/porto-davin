@@ -28,7 +28,7 @@ export function SectionTransition({
     );
   }
 
-  const sheetClass = `relative -mt-6 rounded-t-3xl md:rounded-t-[32px] pb-8 pt-2 shadow-[0_-12px_32px_-16px_rgba(0,0,0,0.28)] ${surfaceClass}`;
+  const sheetClass = `relative -mt-6 w-full max-w-full overflow-x-clip rounded-t-3xl md:rounded-t-[32px] pb-8 pt-2 shadow-[0_-12px_32px_-16px_rgba(0,0,0,0.28)] ${surfaceClass}`;
 
   if (prefersReducedMotion) {
     return (
