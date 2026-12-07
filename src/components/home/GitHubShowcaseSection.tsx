@@ -186,21 +186,19 @@ export function GitHubShowcaseSection({
             <div className="space-y-6">
               {/* Editorial Metadata Strip */}
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated px-5 py-3.5 font-mono text-xs text-ink-muted">
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
                   <span>
                     <strong className="font-medium text-ink">
                       {String(repositories.length).padStart(2, "0")}
                     </strong>{" "}
                     Public Repos
                   </span>
-                  <span aria-hidden="true">·</span>
                   <span>
                     Languages:{" "}
                     <strong className="font-medium text-ink">
                       {languages.length > 0 ? languages.join(", ") : "Mixed"}
                     </strong>
                   </span>
-                  <span aria-hidden="true">·</span>
                   <span>
                     Total Stars:{" "}
                     <strong className="font-medium text-ink">{totalStars}</strong>

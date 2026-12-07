@@ -12,8 +12,8 @@ interface HeroSectionProps {
 
 export function HeroSection({ profile }: HeroSectionProps) {
   return (
-    <section className="editorial-grid-bg overflow-x-clip py-8 sm:py-16 md:py-24 lg:py-28">
-      <div className="editorial-container grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+    <section className="editorial-grid-bg overflow-x-clip py-5 sm:py-16 md:py-24 lg:py-28">
+      <div className="editorial-container grid items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-16">
         {/* Editorial Introduction */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -28,19 +28,19 @@ export function HeroSection({ profile }: HeroSectionProps) {
             </span>
           </h1>
 
-          <p className="mt-4 font-mono text-xs tracking-[0.06em] text-ink-secondary sm:text-sm">
+          <p className="mt-3 font-mono text-xs tracking-[0.06em] text-ink-secondary sm:mt-4 sm:text-sm">
             {profile.positioning}
           </p>
 
-          <p className="mt-6 max-w-2xl font-serif text-2xl font-medium leading-snug text-ink-secondary sm:text-3xl">
+          <p className="mt-4 max-w-2xl font-serif text-xl font-medium leading-snug text-ink-secondary sm:mt-6 sm:text-3xl">
             “{profile.tagline}”
           </p>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-secondary">
+          <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-ink-secondary sm:mt-5 sm:text-base">
             {profile.bio}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
             <EditorialActionButton
               href="/projects"
               variant="primary"

@@ -257,7 +257,7 @@ export function InteractiveHeroPortrait({
               transition={{ duration: 0.18 }}
               className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted"
             >
-              {wordmark} · Hover Orbit Nodes to Inspect
+              {wordmark} · Tap or Hover Orbit Nodes
             </motion.p>
           )}
         </AnimatePresence>

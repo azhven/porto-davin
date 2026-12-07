@@ -41,11 +41,11 @@ function getMetrics(width: number): DockMetrics {
   return {
     w: width,
     h: isCompact ? 56 : 60,
-    r: isCompact ? 24 : 26,
-    padX: isCompact ? 10 : 20,
-    notchHalf: isCompact ? 27 : 32,
-    notchCtrl: isCompact ? 17 : 20,
-    notchDepth: isCompact ? 29 : 30,
+    r: isCompact ? 16 : 26,
+    padX: isCompact ? 8 : 20,
+    notchHalf: isCompact ? 24 : 32,
+    notchCtrl: isCompact ? 15 : 20,
+    notchDepth: isCompact ? 28 : 30,
   };
 }
 
@@ -243,7 +243,7 @@ export function TopNotchedDock({ notchEdge = "bottom" }: TopNotchedDockProps) {
       {/* Theme-Aware Frosted Monochrome Glass Shell */}
       <div
         style={{ clipPath: `url(#${clipId})` }}
-        className="absolute inset-0 bg-surface/92 backdrop-blur-xl dark:bg-surface-elevated/92"
+        className="absolute inset-0 bg-surface/[0.97] backdrop-blur-2xl dark:bg-surface-elevated/[0.97]"
       >
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-black/[0.04] dark:from-white/[0.08] dark:via-transparent dark:to-black/[0.22]"

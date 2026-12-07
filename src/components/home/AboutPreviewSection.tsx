@@ -48,18 +48,18 @@ export function AboutPreviewSection({
 
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Concise Highlighted Narrative */}
-            <div className="lg:col-span-6">
-              <h3 className="font-serif text-3xl font-semibold leading-snug tracking-tight text-ink sm:text-4xl">
+            <div className="min-w-0 lg:col-span-6">
+              <h3 className="font-serif text-2xl font-semibold leading-[1.6] tracking-tight text-ink sm:text-4xl sm:leading-[1.45]">
                 Building data-driven solutions across{" "}
-                <span className="inline-block bg-ink px-2 py-0.5 text-ink-inverse">
+                <span className="inline-block bg-ink px-2 py-0.5 leading-snug text-ink-inverse">
                   AI
                 </span>
                 ,{" "}
-                <span className="inline-block bg-ink px-2 py-0.5 text-ink-inverse">
+                <span className="inline-block bg-ink px-2 py-0.5 leading-snug text-ink-inverse">
                   Data Science
                 </span>
                 , and{" "}
-                <span className="inline-block bg-ink px-2 py-0.5 text-ink-inverse">
+                <span className="inline-block bg-ink px-2 py-0.5 leading-snug text-ink-inverse">
                   IoT
                 </span>
                 .

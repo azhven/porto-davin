@@ -57,7 +57,7 @@ export function ExperienceHighlightsSection({
             <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
               {/* Left Column: Interactive Selector Cards (No nested inner boxes) */}
               <div
-                className="space-y-3 lg:col-span-5"
+                className="min-w-0 space-y-3 lg:col-span-5"
                 role="tablist"
                 aria-label="Select highlighted experience"
               >
@@ -134,7 +134,7 @@ export function ExperienceHighlightsSection({
 
               {/* Right Column: Single Focal Spotlight Detail Panel */}
               {selected ? (
-                <div className="border border-border-strong bg-surface-elevated p-6 sm:p-8 lg:col-span-7">
+                <div className="min-w-0 rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated p-5 sm:p-8 lg:col-span-7">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={selected.id}

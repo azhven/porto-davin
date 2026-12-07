@@ -16,10 +16,31 @@ interface AboutAnchorNavProps {
 export function AboutAnchorNav({ sections }: AboutAnchorNavProps) {
   const prefersReducedMotion = useReducedMotion();
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? "");
+  const [headerVisible, setHeaderVisible] = useState(true);
+  const lastScrollYRef = useRef(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const lockedTargetRef = useRef<string | null>(null);
   const unlockTimerRef = useRef<number | null>(null);
+
+  // Mirror Navbar's hide-on-scroll-down / reveal-on-scroll-up so mobile sticky anchor never collides with top header
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY < 64) {
+        setHeaderVisible(true);
+      } else if (currentY - lastScrollYRef.current > 10) {
+        setHeaderVisible(false);
+      } else if (lastScrollYRef.current - currentY > 6) {
+        setHeaderVisible(true);
+      }
+      lastScrollYRef.current = currentY;
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const elements = sections
@@ -195,16 +216,19 @@ export function AboutAnchorNav({ sections }: AboutAnchorNavProps) {
 
   return (
     <>
-      {/* Mobile / Tablet: Sticky Top Section Strip (stays cleanly at top so it never collides with bottom nav dock) */}
+      {/* Mobile / Tablet: Sticky Top Section Strip (shifts cleanly below top header when header is visible, zero clipping) */}
       <nav
         aria-label="About page sections"
-        className="sticky top-0 z-30 border-b border-border-subtle bg-surface/92 backdrop-blur-xl dark:bg-surface-elevated/92 lg:hidden"
+        className={cn(
+          "sticky z-30 border-b border-border-subtle bg-surface/95 backdrop-blur-xl transition-[top] duration-300 ease-out dark:bg-surface-elevated/95 lg:hidden",
+          headerVisible ? "top-[64px]" : "top-0",
+        )}
       >
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="editorial-container flex items-center gap-1.5 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="editorial-container flex flex-wrap items-center justify-center gap-1.5 py-2.5"
         >
           {sections.map((section) => {
             const active = activeId === section.id;
@@ -216,10 +240,10 @@ export function AboutAnchorNav({ sections }: AboutAnchorNavProps) {
                 onClick={(event) => handleSelectSection(event, section.id)}
                 aria-current={active ? "location" : undefined}
                 className={cn(
-                  "relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium transition-colors",
+                  "relative shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-mono text-[11px] font-medium transition-colors",
                   active
                     ? "bg-ink text-ink-inverse"
-                    : "bg-surface-secondary/70 text-ink-secondary hover:text-ink",
+                    : "bg-surface-secondary/75 text-ink-secondary hover:text-ink",
                 )}
               >
                 {section.label}

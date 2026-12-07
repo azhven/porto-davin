@@ -84,7 +84,7 @@ export function ProjectsFilterGallery({
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search by title, description, or technology..."
+                placeholder="Search title, stack, or keyword..."
                 className="h-10 w-full rounded-[var(--radius-control)] border border-border-strong bg-surface pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
               />
               {query ? (
@@ -120,32 +120,34 @@ export function ProjectsFilterGallery({
 
           {/* Multi-Select Categories */}
           <div
-            className="flex flex-wrap items-center gap-2"
+            className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center"
             role="group"
             aria-label="Filter projects by category"
           >
-            <span className="mr-1 font-mono text-[11px] uppercase tracking-widest text-ink-muted">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-ink-muted sm:mr-1">
               Categories:
             </span>
-            {PROJECT_CATEGORIES.map((category) => {
-              const selected = selectedCategories.includes(category);
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => toggleCategory(category)}
-                  className={cn(
-                    "rounded-[var(--radius-control)] border px-3 py-1.5 font-mono text-xs transition-colors",
-                    selected
-                      ? "border-ink bg-ink text-ink-inverse"
-                      : "border-border-subtle bg-surface text-ink-secondary hover:border-border-strong hover:text-ink",
-                  )}
-                >
-                  {category}
-                </button>
-              );
-            })}
+            <div className="flex flex-wrap items-center gap-2">
+              {PROJECT_CATEGORIES.map((category) => {
+                const selected = selectedCategories.includes(category);
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => toggleCategory(category)}
+                    className={cn(
+                      "rounded-[var(--radius-control)] border px-3 py-1.5 font-mono text-xs transition-colors",
+                      selected
+                        ? "border-ink bg-ink text-ink-inverse"
+                        : "border-border-subtle bg-surface text-ink-secondary hover:border-border-strong hover:text-ink",
+                    )}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

@@ -72,7 +72,7 @@ export function LearningJourneySection({
                   <Link
                     key={item.id}
                     href="/journey"
-                    className="group relative flex flex-col focus-visible:outline-offset-4"
+                    className="group relative flex min-w-0 flex-col focus-visible:outline-offset-4"
                   >
                     {/* Top Row: Category Symbol Node on the Horizontal Rail + Date */}
                     <div className="relative z-10 flex items-center gap-3">
@@ -91,7 +91,7 @@ export function LearningJourneySection({
                     </div>
 
                     {/* Concise Milestone Card Content */}
-                    <div className="mt-4 flex flex-1 flex-col justify-between rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated p-5 transition-colors duration-200 group-hover:border-ink">
+                    <div className="mt-4 flex min-w-0 flex-1 flex-col justify-between rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated p-5 transition-colors duration-200 group-hover:border-ink">
                       <div>
                         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
                           {item.type}

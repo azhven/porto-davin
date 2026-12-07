@@ -32,17 +32,18 @@ export function ContactCtaSection({
             ref={blockRef}
             className="grid items-end gap-8 rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated p-8 md:grid-cols-12 md:p-14"
           >
-            <div className="md:col-span-8">
-              <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl md:text-7xl">
+            <div className="min-w-0 md:col-span-8">
+              <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-baseline sm:gap-3">
                 <motion.span
                   initial={false}
                   animate={shown ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }}
                   transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                  className="mr-1 font-mono text-xs font-medium tracking-[0.18em] text-ink-muted sm:text-sm"
+                  className="font-mono text-xs font-medium tracking-[0.18em] text-ink-muted sm:text-sm"
                 >
                   {index}/
                 </motion.span>
-                {["Open", "for"].map((word, idx) => (
+                <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-6xl md:text-7xl">
+                  {["Open", "for"].map((word, idx) => (
                   <span key={word} className="inline-block overflow-hidden">
                     <motion.span
                       initial={false}
@@ -82,6 +83,7 @@ export function ContactCtaSection({
                   </motion.span>
                 </span>
               </h2>
+              </div>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-secondary">
                 Available for internships, research teams, and engineering

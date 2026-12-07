@@ -145,7 +145,7 @@ export function JourneyTimelineView({ items }: JourneyTimelineViewProps) {
                 aria-selected={active}
                 onClick={() => setSelectedType(option)}
                 className={cn(
-                  "relative inline-flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-xs transition-colors",
+                  "relative inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-colors sm:gap-2 sm:px-3 sm:py-2 sm:text-xs",
                   active
                     ? "text-ink-inverse"
                     : "text-ink-secondary hover:bg-surface-secondary/70 hover:text-ink",

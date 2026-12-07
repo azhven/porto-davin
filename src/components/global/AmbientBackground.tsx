@@ -264,7 +264,7 @@ export function AmbientBackground() {
           scale: { type: "spring", stiffness: 380, damping: 28 },
           rotate: { type: "spring", stiffness: 320, damping: 26 },
         }}
-        className="absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-[2px] border border-neutral-900/80 shadow-[0_0_0_1px_rgba(255,255,255,0.75)]"
+        className="absolute left-0 top-0 hidden h-6 w-6 items-center justify-center rounded-[2px] border border-neutral-900/80 shadow-[0_0_0_1px_rgba(255,255,255,0.75)] lg:flex"
       >
         <span className="h-1.5 w-1.5 rounded-[1px] bg-neutral-900 shadow-[0_0_0_1px_rgba(255,255,255,0.85)]" />
       </motion.div>

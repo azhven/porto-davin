@@ -255,7 +255,7 @@ export function SkillsShowcase({
                         {num}
                       </span>
                       <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
-                        • Hover to Reveal
+                        • Tap or Hover to Reveal
                       </p>
                     </div>
 
