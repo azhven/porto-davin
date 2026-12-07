@@ -33,7 +33,7 @@ export function ContactCtaSection({
             className="grid items-end gap-8 rounded-[var(--radius-control)] border border-border-strong bg-surface-elevated p-8 md:grid-cols-12 md:p-14"
           >
             <div className="md:col-span-8">
-              <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-ink sm:text-6xl md:text-7xl">
+              <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl md:text-7xl">
                 <motion.span
                   initial={false}
                   animate={shown ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }}

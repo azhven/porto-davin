@@ -125,8 +125,8 @@ export function JourneyTimelineView({ items }: JourneyTimelineViewProps) {
 
   return (
     <div className="space-y-10">
-      {/* Sticky Editorial Control Dock: Segmented Category Tabs + Year Span + Sort */}
-      <div className="sticky top-20 z-20 flex flex-col justify-between gap-3 rounded-xl border border-border-strong bg-surface-elevated/95 p-2 shadow-sm backdrop-blur-md lg:flex-row lg:items-center">
+      {/* Sticky Editorial Control Dock: Normal flow on mobile, sticky on desktop */}
+      <div className="flex flex-col justify-between gap-3 rounded-xl border border-border-strong bg-surface-elevated/95 p-2 shadow-sm backdrop-blur-md lg:sticky lg:top-24 lg:z-20 lg:flex-row lg:items-center">
         <div
           className="flex flex-wrap items-center gap-1"
           role="tablist"

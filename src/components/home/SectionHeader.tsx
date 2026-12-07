@@ -46,7 +46,7 @@ export function SectionHeader({
           {index}/
         </motion.span>
 
-        <h2 className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 font-serif text-4xl font-semibold leading-none tracking-tight text-ink sm:text-5xl">
+        <h2 className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5 font-serif text-3xl font-semibold leading-none tracking-tight text-ink sm:text-5xl">
           {titleWords.map((word, idx) => (
             <span key={`${word}-${idx}`} className="inline-block overflow-hidden">
               <motion.span

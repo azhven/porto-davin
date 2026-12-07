@@ -60,14 +60,14 @@ export function Navbar({ wordmark, nickname, cvPath }: NavbarProps) {
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-6 lg:px-8"
       >
-        <div className="mx-auto flex max-w-[1360px] flex-col items-center gap-2.5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-center gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center">
           {/* Top Row on Mobile / Left & Right Wings on Desktop */}
           <div className="flex w-full items-center justify-between lg:contents">
             {/* Left Wing: Brand Wordmark Pill */}
             <div className="pointer-events-auto lg:justify-self-start">
               <Link
                 href="/"
-                className="group inline-flex h-12 items-center gap-2.5 rounded-2xl border border-border-strong/75 bg-surface/85 px-4 shadow-sm backdrop-blur-md transition-colors hover:border-ink focus-visible:outline-offset-4"
+                className="group inline-flex h-10 items-center gap-2 rounded-2xl border border-border-strong/75 bg-surface/85 px-3.5 shadow-sm backdrop-blur-md transition-colors hover:border-ink focus-visible:outline-offset-4 sm:h-12 sm:gap-2.5 sm:px-4"
                 aria-label={`${nickname} — Home`}
               >
                 <motion.span

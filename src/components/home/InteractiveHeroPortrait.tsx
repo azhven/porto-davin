@@ -127,8 +127,8 @@ export function InteractiveHeroPortrait({
         isPaused && "orbit-paused",
       )}
     >
-      {/* Orbital Stage Container */}
-      <div className="relative flex h-[310px] w-[310px] items-center justify-center sm:h-[400px] sm:w-[400px] lg:h-[430px] lg:w-[430px]">
+      {/* Orbital Stage Container (Compact on mobile so satellites never clip horizontally) */}
+      <div className="relative flex h-[236px] w-[236px] items-center justify-center sm:h-[380px] sm:w-[380px] lg:h-[430px] lg:w-[430px]">
         {/* Inner Counter-Rotating Dashed Architectural Ring */}
         <motion.div
           style={{ x: smoothRingX, y: smoothRingY }}
@@ -172,7 +172,7 @@ export function InteractiveHeroPortrait({
                       aria-pressed={selectedNodeId === node.id}
                       aria-label={`${node.label}: ${node.detail}`}
                       className={cn(
-                        "group flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] font-medium shadow-md backdrop-blur-md transition-all duration-200 sm:px-3.5 sm:py-2",
+                        "group flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium shadow-md backdrop-blur-md transition-all duration-200 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-[11px]",
                         isHighlighted
                           ? "scale-110 border-ink bg-ink text-ink-inverse shadow-lg"
                           : "border-border-strong bg-surface/95 text-ink hover:scale-110 hover:border-ink hover:bg-ink hover:text-ink-inverse dark:bg-surface-elevated/95",
@@ -202,7 +202,7 @@ export function InteractiveHeroPortrait({
             transformPerspective: 900,
           }}
           whileTap={{ scale: 0.97 }}
-          className="group relative z-10 h-[196px] w-[196px] cursor-pointer overflow-hidden rounded-full border-2 border-border-strong bg-surface-secondary shadow-[0_16px_40px_rgba(0,0,0,0.16)] transition-colors hover:border-ink focus-visible:outline-offset-4 sm:h-[248px] sm:w-[248px] lg:h-[268px] lg:w-[268px]"
+          className="group relative z-10 h-[146px] w-[146px] cursor-pointer overflow-hidden rounded-full border-2 border-border-strong bg-surface-secondary shadow-[0_16px_40px_rgba(0,0,0,0.16)] transition-colors hover:border-ink focus-visible:outline-offset-4 sm:h-[236px] sm:w-[236px] lg:h-[268px] lg:w-[268px]"
         >
           {src ? (
             <Image

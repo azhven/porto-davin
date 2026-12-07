@@ -66,7 +66,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col bg-surface text-ink font-sans">
+      <body className="min-h-full flex flex-col overflow-x-clip bg-surface text-ink font-sans">
         <ThemeProvider>
           <InitialLoader
             wordmark={profile.wordmark}
@@ -83,7 +83,7 @@ export default function RootLayout({
                 cvPath={profile.cvPath}
               />
             </Suspense>
-            <main className="flex flex-1 flex-col pt-[var(--nav-height)]">
+            <main className="flex flex-1 flex-col pt-[132px] sm:pt-[142px] lg:pt-[var(--nav-height)]">
               <Suspense
                 fallback={<div className="flex flex-1 flex-col">{children}</div>}
               >
